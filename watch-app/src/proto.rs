@@ -1,29 +1,25 @@
 //! Shared state, NAND persistence, widget summary formatting, and BLE protocol
 //! for controlling CMF Buds 2 Plus (`B184`) via an Android / host PairFree bridge.
 //!
-//! ## Protocol frames (watch ↔ phone)
+//! ## Protocol frames (watch <-> phone)  -- WIRE FORMAT UNCHANGED (backward compatible)
 //!
-//! Phone → Watch:
-//! - `CB1=` [seq, flags, anc, eq, bass, bat_l, bat_r, bat_c,
-//!            vol, max_vol, pos_lo, pos_hi, dur_lo, dur_hi,
-//!            art_lo, art_hi, art_hi2, art_hi3, flags2, 0, 0, 0]  (22 bytes total incl. 4-byte prefix)
-//!   flags2 bit6 = media_active, bit7 = playing
+//! Phone -> Watch:
+//! - `CB1=` 22-byte extended status (or legacy 12-byte):
+//!   [0..4]="CB1=", [4]=seq,
+//!   [5]=flags (bit0 connected, bit1 low_latency, bit2 spatial, bit3 in_ear,
+//!              bits5:4 ring_mask, bit6 media_active, bit7 playing)
+//!   [6]=anc [7]=eq [8]=bass [9]=bat_l [10]=bat_r [11]=bat_c
+//!   [12]=volume [13]=max_volume [14..16]=pos_sec LE [16..18]=dur_sec LE [18..22]=art_gen LE
 //! - `CB1T` [seq, title_len, ...title..., artist_len, ...artist...]
 //! - `CB1P` [art_gen: u32le, chunk_idx: u8, total: u8, ...RGB332 data...]
 //!
-//! Watch → Phone:
+//! Watch -> Phone:
 //! - `CB1?` hello / re-sync request
-//! - `CB1A` [seq, anc_mode] set ANC
-//! - `CB1B` [seq, bass] set bass
-//! - `CB1E` [seq, eq] set EQ
-//! - `CB1L` [seq, 0|1] toggle low latency
-//! - `CB1S` [seq, 0|1] toggle spatial
-//! - `CB1I` [seq, 0|1] toggle in-ear
+//! - `CB1A` [seq, anc_mode]   `CB1B` [seq, bass]   `CB1E` [seq, eq]
+//! - `CB1L` [seq, 0|1] low latency   `CB1S` [seq, 0|1] spatial   `CB1I` [seq, 0|1] in-ear
 //! - `CB1F` [seq, ring_mask] find-my-buds
-//! - `CB1M` [seq, op] media key (0=play, 1=pause, 2=toggle, 3=prev, 4=next)
-//! - `CB1V` [seq, vol] set volume (0..max_vol)
-//! - `CB1K` [seq, pos_lo, pos_hi] seek to position in seconds
-//! - `CB1R` [seq, art_lo, art_hi, art_hi2, art_hi3] request artwork for art_gen
+//! - `CB1M` [seq, op] media key, op values are the `media_op` constants below
+//! - `CB1V` [seq, vol]   `CB1K` [seq, pos_lo, pos_hi]   `CB1R` [seq, art_gen u32le]
 
 pub const MSG_HELLO: &[u8; 4] = b"CB1?";
 pub const SAVE_MAGIC: [u8; 3] = *b"CB1";
@@ -31,8 +27,10 @@ pub const SAVE_LEN: usize = 12;
 
 /// Media key opcodes sent in CB1M frames.
 /// Must match `BudsWatchProtocol` constants in the Android bridge.
+/// NOTE: values kept exactly as before. (The old header comment listed a different
+/// order; the constants below are what the code has always sent.)
 pub mod media_op {
-    pub const TOGGLE: u8 = 0; // play/pause toggle
+    pub const TOGGLE: u8 = 0;
     pub const PLAY: u8 = 1;
     pub const PAUSE: u8 = 2;
     pub const PREV: u8 = 3;
@@ -135,7 +133,7 @@ impl EqPreset {
     }
 }
 
-/// 48×48 RGB332 artwork: 2304 bytes.
+/// 48x48 RGB332 artwork: 2304 bytes.
 pub const ART_W: usize = 48;
 pub const ART_H: usize = 48;
 pub const ART_BYTES: usize = ART_W * ART_H; // 2304
@@ -143,7 +141,9 @@ pub const ART_BYTES: usize = ART_W * ART_H; // 2304
 /// Maximum track title / artist stored (UTF-8 bytes).
 pub const TRACK_MAX: usize = 56;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+// NOTE: `Copy` was removed on purpose. The struct holds a 2.3 KB artwork buffer and an
+// accidental copy on a small watch stack is expensive. Nothing in the app relied on it.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BudsState {
     // Connectivity
     pub bridge_online: bool,
@@ -161,14 +161,17 @@ pub struct BudsState {
     pub bat_left: u8,
     pub bat_right: u8,
     pub bat_case: u8,
-    // Media playback state (from 22-byte CB1= frame)
+    // Media playback state
     pub volume: u8,
     pub max_volume: u8,
-    pub pos_sec: u16,  // current playback position in seconds
-    pub dur_sec: u16,  // track duration in seconds
-    pub art_gen: u32,  // artwork generation counter (0 = no art)
+    pub pos_sec: u16,
+    pub dur_sec: u16,
+    pub art_gen: u32, // artwork generation counter (0 = no art)
     pub playing: bool,
     pub media_active: bool,
+    /// While the user is dragging the seek bar, incoming status frames must not
+    /// overwrite the position (it made the slider jump back). Set/cleared by main.rs.
+    pub seek_lock: bool,
     // Track info (from CB1T)
     pub track_title: [u8; TRACK_MAX],
     pub title_len: u8,
@@ -177,8 +180,12 @@ pub struct BudsState {
     // Artwork (from CB1P chunks)
     pub art_buf: [u8; ART_BYTES],
     pub art_ready: bool,
-    pub art_chunks_received: u8, // how many chunks accumulated for current art_gen
+    pub art_chunks_received: u8,
     pub art_total_chunks: u8,
+    /// Bitmask of received chunk indexes (duplicates can no longer complete the image early).
+    pub art_mask: u64,
+    /// Average artwork colour as RGB565, used to tint the art tile (valid when art_ready).
+    pub art_tint: u16,
     // Error tracking
     pub media_available: bool,
     pub media_rc: i32,
@@ -188,6 +195,14 @@ pub struct BudsState {
 impl Default for BudsState {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+/// Longest valid UTF-8 prefix (a title cut mid-character used to become "Unknown").
+fn utf8_prefix(b: &[u8]) -> &str {
+    match core::str::from_utf8(b) {
+        Ok(s) => s,
+        Err(e) => core::str::from_utf8(&b[..e.valid_up_to()]).unwrap_or(""),
     }
 }
 
@@ -214,6 +229,7 @@ impl BudsState {
             art_gen: 0,
             playing: false,
             media_active: false,
+            seek_lock: false,
             track_title: [0u8; TRACK_MAX],
             title_len: 0,
             track_artist: [0u8; TRACK_MAX],
@@ -222,6 +238,8 @@ impl BudsState {
             art_ready: false,
             art_chunks_received: 0,
             art_total_chunks: 0,
+            art_mask: 0,
+            art_tint: 0,
             media_available: false,
             media_rc: 0,
             send_rc: 0,
@@ -236,13 +254,11 @@ impl BudsState {
     }
 
     pub fn track_title_str(&self) -> &str {
-        let len = (self.title_len as usize).min(TRACK_MAX);
-        core::str::from_utf8(&self.track_title[..len]).unwrap_or("Unknown")
+        utf8_prefix(&self.track_title[..(self.title_len as usize).min(TRACK_MAX)])
     }
 
     pub fn track_artist_str(&self) -> &str {
-        let len = (self.artist_len as usize).min(TRACK_MAX);
-        core::str::from_utf8(&self.track_artist[..len]).unwrap_or("")
+        utf8_prefix(&self.track_artist[..(self.artist_len as usize).min(TRACK_MAX)])
     }
 
     pub fn encode_save(&self) -> [u8; SAVE_LEN] {
@@ -283,13 +299,7 @@ impl BudsState {
     }
 
     /// Parse incoming BLE message from the PairFree/companion bridge.
-    ///
-    /// Supported frames:
-    /// - `CB1=` (22 bytes) extended status with media fields
-    /// - `CB1=` (12 bytes) legacy status (no media fields)
-    /// - `CB1T` track title/artist
-    /// - `CB1P` artwork chunk
-    /// - `!state` text test helper
+    /// Supported: `CB1=` (22 or 12 bytes), `CB1T`, `CB1P`, and the `!state` text helper.
     pub fn apply_msg(&mut self, msg: &[u8]) -> bool {
         if msg.len() >= 4 && &msg[..3] == b"CB1" {
             match msg[3] {
@@ -325,29 +335,7 @@ impl BudsState {
         false
     }
 
-    /// Parse 22-byte `CB1=` extended status frame (new format).
-    ///
-    /// Layout (all offsets relative to start of msg):
-    /// ```
-    /// [0..4]  = "CB1="
-    /// [4]     = seq
-    /// [5]     = flags (bit0=connected, bit1=low_latency, bit2=spatial, bit3=in_ear, bit[5:4]=ring_mask)
-    /// [6]     = anc mode
-    /// [7]     = eq preset
-    /// [8]     = bass (0..5)
-    /// [9]     = bat_left
-    /// [10]    = bat_right
-    /// [11]    = bat_case
-    /// [12]    = volume
-    /// [13]    = max_volume
-    /// [14..16] = pos_sec (u16 LE)
-    /// [16..18] = dur_sec (u16 LE)
-    /// [18..22] = art_gen (u32 LE)
-    /// -- bytes beyond 22 may be added in future, ignore --
-    /// flags bit6 of msg[5] extension: use flags2 at byte 22 if present
-    /// Actually flags2 is packed into msg[5] upper bits:
-    ///   bit6 = media_active, bit7 = playing
-    /// ```
+    /// Parse 22-byte `CB1=` extended status frame (layout in module docs).
     fn apply_status_22(&mut self, msg: &[u8]) -> bool {
         let flags = msg[5];
         self.bridge_online = true;
@@ -366,17 +354,29 @@ impl BudsState {
         self.bat_case = msg[11];
         self.volume = msg[12];
         self.max_volume = if msg[13] > 0 { msg[13] } else { 15 };
-        self.pos_sec = u16::from_le_bytes([msg[14], msg[15]]);
+        if !self.seek_lock {
+            self.pos_sec = u16::from_le_bytes([msg[14], msg[15]]);
+        }
         self.dur_sec = u16::from_le_bytes([msg[16], msg[17]]);
         let new_gen = u32::from_le_bytes([msg[18], msg[19], msg[20], msg[21]]);
         if new_gen != self.art_gen {
-            // New artwork generation - invalidate cached art
             self.art_gen = new_gen;
-            self.art_ready = false;
-            self.art_chunks_received = 0;
-            self.art_total_chunks = 0;
+            self.reset_art();
+        }
+        if !self.media_active && !self.playing {
+            // Player went away: forget the stale title so UI shows "No media".
+            self.title_len = 0;
+            self.artist_len = 0;
         }
         true
+    }
+
+    fn reset_art(&mut self) {
+        self.art_ready = false;
+        self.art_chunks_received = 0;
+        self.art_total_chunks = 0;
+        self.art_mask = 0;
+        self.art_tint = 0;
     }
 
     /// Parse legacy 12-byte `CB1=` status frame (no media fields).
@@ -397,11 +397,8 @@ impl BudsState {
         true
     }
 
-    /// Parse `CB1T` track title/artist frame.
-    ///
-    /// Layout: `CB1T [seq] [title_len] [title bytes...] [artist_len] [artist bytes...]`
+    /// `CB1T [seq] [title_len] [title...] [artist_len] [artist...]`
     fn apply_track(&mut self, msg: &[u8]) -> bool {
-        // msg[0..4] = "CB1T", msg[4] = seq, msg[5] = title_len
         if msg.len() < 6 {
             return false;
         }
@@ -414,7 +411,8 @@ impl BudsState {
         self.track_title[..title_len].copy_from_slice(&msg[title_start..title_end]);
         self.title_len = title_len as u8;
 
-        // artist follows: [artist_len][artist bytes]
+        // Artist is optional; clear the previous one if this frame has none.
+        self.artist_len = 0;
         if msg.len() > title_end {
             let artist_len = (msg[title_end] as usize).min(TRACK_MAX);
             let artist_start = title_end + 1;
@@ -427,36 +425,73 @@ impl BudsState {
         true
     }
 
-    /// Parse `CB1P` artwork chunk frame.
+    /// `CB1P [art_gen u32le] [chunk_idx] [total] [RGB332 data...]`
     ///
-    /// Layout: `CB1P [art_gen: u32le] [chunk_idx: u8] [total: u8] [RGB332 data...]`
-    /// Each chunk carries up to 118 bytes of RGB332 pixel data.
-    /// Chunks are indexed 0..total-1 and cover sequential pixel ranges.
+    /// The phone's chunk size is not fixed in the protocol docs (docs said 118, the old
+    /// code assumed ceil(2304/total) = 116). To work with either, every non-last chunk is
+    /// placed at `idx * data.len()` and the last chunk is right-aligned to the end of the image.
     fn apply_art_chunk(&mut self, msg: &[u8]) -> bool {
-        // msg[0..4] = "CB1P", msg[4..8] = art_gen u32le, msg[8] = idx, msg[9] = total
         if msg.len() < 10 {
             return false;
         }
         let art_gen_recv = u32::from_le_bytes([msg[4], msg[5], msg[6], msg[7]]);
         let idx = msg[8] as usize;
         let total = msg[9] as usize;
-        if art_gen_recv != self.art_gen || total == 0 || idx >= total {
+        if art_gen_recv != self.art_gen || total == 0 || total > 64 || idx >= total {
             return false;
         }
         let data = &msg[10..];
-        let chunk_size = ART_BYTES.div_ceil(total);
-        let offset = idx * chunk_size;
-        let write_len = data.len().min(ART_BYTES.saturating_sub(offset));
-        if write_len == 0 {
+        if data.is_empty() || data.len() > ART_BYTES {
             return false;
         }
-        self.art_buf[offset..offset + write_len].copy_from_slice(&data[..write_len]);
-        self.art_total_chunks = total as u8;
-        self.art_chunks_received = self.art_chunks_received.saturating_add(1);
-        if self.art_chunks_received >= total as u8 {
+        if self.art_total_chunks as usize != total {
+            self.art_mask = 0;
+            self.art_ready = false;
+            self.art_total_chunks = total as u8;
+        }
+        let offset = if idx + 1 == total {
+            ART_BYTES - data.len()
+        } else {
+            idx * data.len()
+        };
+        if offset + data.len() > ART_BYTES {
+            return false;
+        }
+        self.art_buf[offset..offset + data.len()].copy_from_slice(data);
+        self.art_mask |= 1u64 << idx;
+        self.art_chunks_received = self.art_mask.count_ones() as u8;
+        let full = if total == 64 { u64::MAX } else { (1u64 << total) - 1 };
+        if self.art_mask == full && !self.art_ready {
             self.art_ready = true;
+            self.art_tint = self.compute_art_tint();
         }
         true
+    }
+
+    /// Average colour of the RGB332 artwork converted to RGB565.
+    fn compute_art_tint(&self) -> u16 {
+        let (mut r, mut g, mut b, mut n) = (0u32, 0u32, 0u32, 0u32);
+        let mut i = 0;
+        while i < ART_BYTES {
+            let v = self.art_buf[i];
+            let r3 = ((v >> 5) & 7) as u32;
+            let g3 = ((v >> 2) & 7) as u32;
+            let b2 = (v & 3) as u32;
+            r += (r3 << 2) | (r3 >> 1); // 5 bit
+            g += (g3 << 3) | g3; // 6 bit
+            b += (b2 << 3) | (b2 << 1) | (b2 >> 1); // 5 bit
+            n += 1;
+            i += 5;
+        }
+        if n == 0 {
+            return 0;
+        }
+        let (r, g, b) = (r / n, g / n, b / n);
+        // Keep the tile readable against the dark UI: lift very dark covers slightly.
+        let r = r.max(3);
+        let g = g.max(6);
+        let b = b.max(3);
+        ((r << 11) | (g << 5) | b) as u16
     }
 
     pub fn fmt_battery_line<'a>(&self, buf: &'a mut [u8; 32]) -> &'a str {
@@ -491,7 +526,7 @@ impl BudsState {
         core::str::from_utf8(&buf[..n]).unwrap_or("")
     }
 
-    /// Compact signature for widget deduplication so NAND is written only on meaningful state change.
+    /// Compact signature for widget deduplication.
     pub fn widget_sig(&self) -> u32 {
         ((self.bridge_online as u32) << 31)
             | ((self.buds_connected as u32) << 30)
@@ -507,23 +542,23 @@ pub fn cmd_frame(kind: u8, seq: u8, arg: u8) -> [u8; 6] {
     [b'C', b'B', b'1', kind, seq, arg]
 }
 
-/// Build a CB1M media-key command frame (5 bytes: `CB1M<seq><op>`).
+/// `CB1M<seq><op>`
 pub fn cmd_media(seq: u8, op: u8) -> [u8; 6] {
     [b'C', b'B', b'1', b'M', seq, op]
 }
 
-/// Build a CB1V set-volume command frame.
+/// `CB1V<seq><vol>`
 pub fn cmd_set_volume(seq: u8, vol: u8) -> [u8; 6] {
     [b'C', b'B', b'1', b'V', seq, vol]
 }
 
-/// Build a CB1K seek-to command frame (7 bytes: `CB1K<seq><pos_lo><pos_hi>`).
+/// `CB1K<seq><pos_lo><pos_hi>`
 pub fn cmd_seek(seq: u8, pos_sec: u16) -> [u8; 7] {
     let [lo, hi] = pos_sec.to_le_bytes();
     [b'C', b'B', b'1', b'K', seq, lo, hi]
 }
 
-/// Build a CB1R artwork-request command frame (9 bytes: `CB1R<seq><gen: u32le>`).
+/// `CB1R<seq><gen: u32le>`
 pub fn cmd_art_request(seq: u8, art_gen: u32) -> [u8; 9] {
     let [a, b, c, d] = art_gen.to_le_bytes();
     [b'C', b'B', b'1', b'R', seq, a, b, c, d]
@@ -590,7 +625,6 @@ mod tests {
     fn binary_status_12_roundtrip_and_persistence() {
         let mut s = BudsState::new();
         assert!(!s.bridge_online);
-        // flags: connected(1) | low_latency(2) | in_ear(8) | ring_L(1<<4=16) => 27
         let pkt = [
             b'C', b'B', b'1', b'=', 7, 27, AncMode::AncHigh as u8, EqPreset::Electronic as u8, 4,
             90, 85, 65,
@@ -618,37 +652,50 @@ mod tests {
         assert!(s2.in_ear);
     }
 
+    fn status22(flags: u8, pos: u16) -> [u8; 22] {
+        let mut pkt = [0u8; 22];
+        pkt[0..4].copy_from_slice(b"CB1=");
+        pkt[4] = 1;
+        pkt[5] = flags;
+        pkt[6] = AncMode::AncMid as u8;
+        pkt[7] = EqPreset::Rock as u8;
+        pkt[8] = 3;
+        pkt[9] = 80;
+        pkt[10] = 75;
+        pkt[11] = 50;
+        pkt[12] = 8;
+        pkt[13] = 15;
+        pkt[14..16].copy_from_slice(&pos.to_le_bytes());
+        pkt[16..18].copy_from_slice(&210u16.to_le_bytes());
+        pkt[18..22].copy_from_slice(&42u32.to_le_bytes());
+        pkt
+    }
+
     #[test]
     fn binary_status_22_parses_media_fields() {
         let mut s = BudsState::new();
-        // flags: connected(1) | media_active(0x40) | playing(0x80) => 0xC1
-        let mut pkt = [0u8; 22];
-        pkt[0..4].copy_from_slice(b"CB1=");
-        pkt[4] = 1; // seq
-        pkt[5] = 0xC1; // flags: connected + media_active + playing
-        pkt[6] = AncMode::AncMid as u8;
-        pkt[7] = EqPreset::Rock as u8;
-        pkt[8] = 3; // bass
-        pkt[9] = 80;  // bat_left
-        pkt[10] = 75; // bat_right
-        pkt[11] = 50; // bat_case
-        pkt[12] = 8;  // volume
-        pkt[13] = 15; // max_volume
-        pkt[14..16].copy_from_slice(&90u16.to_le_bytes()); // pos_sec
-        pkt[16..18].copy_from_slice(&210u16.to_le_bytes()); // dur_sec
-        pkt[18..22].copy_from_slice(&42u32.to_le_bytes()); // art_gen
-        assert!(s.apply_msg(&pkt));
-        assert!(s.bridge_online);
-        assert!(s.buds_connected);
-        assert!(s.media_active);
-        assert!(s.playing);
+        assert!(s.apply_msg(&status22(0xC1, 90)));
+        assert!(s.bridge_online && s.buds_connected && s.media_active && s.playing);
         assert_eq!(s.anc, AncMode::AncMid);
         assert_eq!(s.volume, 8);
         assert_eq!(s.max_volume, 15);
         assert_eq!(s.pos_sec, 90);
         assert_eq!(s.dur_sec, 210);
         assert_eq!(s.art_gen, 42);
-        assert!(!s.art_ready); // no chunks yet
+        assert!(!s.art_ready);
+    }
+
+    #[test]
+    fn seek_lock_keeps_user_position() {
+        let mut s = BudsState::new();
+        s.apply_msg(&status22(0xC1, 90));
+        s.seek_lock = true;
+        s.pos_sec = 120;
+        s.apply_msg(&status22(0xC1, 91));
+        assert_eq!(s.pos_sec, 120);
+        s.seek_lock = false;
+        s.apply_msg(&status22(0xC1, 91));
+        assert_eq!(s.pos_sec, 91);
     }
 
     #[test]
@@ -666,30 +713,59 @@ mod tests {
     }
 
     #[test]
+    fn title_cut_mid_utf8_is_trimmed_not_unknown() {
+        let mut s = BudsState::new();
+        // "é" is 2 bytes; cut after the first byte
+        s.track_title[..3].copy_from_slice(&[b'a', 0xC3, 0xA9]);
+        s.title_len = 2;
+        assert_eq!(s.track_title_str(), "a");
+    }
+
+    fn art_pkt(gen: u32, idx: u8, total: u8, fill: u8, len: usize) -> Vec<u8> {
+        let mut p = vec![b'C', b'B', b'1', b'P'];
+        p.extend_from_slice(&gen.to_le_bytes());
+        p.push(idx);
+        p.push(total);
+        p.extend(core::iter::repeat(fill).take(len));
+        p
+    }
+
+    #[test]
     fn artwork_chunks_accumulate() {
         let mut s = BudsState::new();
-        s.art_gen = 7; // set expected gen
-        // 2304 bytes = 20 chunks of 116 bytes (last may be smaller), use 2 for test
-        let total: u8 = 2;
-        let chunk_size = ART_BYTES / 2; // 1152
-        // chunk 0
-        let mut pkt0 = vec![b'C', b'B', b'1', b'P'];
-        pkt0.extend_from_slice(&7u32.to_le_bytes()); // art_gen
-        pkt0.push(0); // idx
-        pkt0.push(total);
-        pkt0.extend(core::iter::repeat(0xAAu8).take(chunk_size));
-        assert!(s.apply_msg(&pkt0));
+        s.art_gen = 7;
+        let half = ART_BYTES / 2;
+        assert!(s.apply_msg(&art_pkt(7, 0, 2, 0xAA, half)));
         assert!(!s.art_ready);
-        // chunk 1
-        let mut pkt1 = vec![b'C', b'B', b'1', b'P'];
-        pkt1.extend_from_slice(&7u32.to_le_bytes());
-        pkt1.push(1); // idx
-        pkt1.push(total);
-        pkt1.extend(core::iter::repeat(0xBBu8).take(chunk_size));
-        assert!(s.apply_msg(&pkt1));
+        assert!(s.apply_msg(&art_pkt(7, 1, 2, 0xBB, half)));
         assert!(s.art_ready);
         assert_eq!(s.art_buf[0], 0xAA);
-        assert_eq!(s.art_buf[chunk_size], 0xBB);
+        assert_eq!(s.art_buf[half], 0xBB);
+    }
+
+    #[test]
+    fn artwork_duplicate_chunk_does_not_complete_early() {
+        let mut s = BudsState::new();
+        s.art_gen = 7;
+        let half = ART_BYTES / 2;
+        s.apply_msg(&art_pkt(7, 0, 2, 0xAA, half));
+        s.apply_msg(&art_pkt(7, 0, 2, 0xAA, half));
+        assert!(!s.art_ready);
+    }
+
+    #[test]
+    fn artwork_118_byte_chunks_assemble_correctly() {
+        let mut s = BudsState::new();
+        s.art_gen = 9;
+        let total = ART_BYTES.div_ceil(118) as u8; // 20
+        for i in 0..total {
+            let len = if i + 1 == total { ART_BYTES - 118 * (total as usize - 1) } else { 118 };
+            assert!(s.apply_msg(&art_pkt(9, i, total, i + 1, len)));
+        }
+        assert!(s.art_ready);
+        assert_eq!(s.art_buf[0], 1);
+        assert_eq!(s.art_buf[118], 2);
+        assert_eq!(s.art_buf[ART_BYTES - 1], total);
     }
 
     #[test]

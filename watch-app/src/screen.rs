@@ -1,7 +1,14 @@
-//! 3-page LVGL UI for CMF Buds 2 Plus:
-//! - Page 0: Music player — art placeholder, title/artist, seekbar, Prev/Play/Next, volume
-//! - Page 1: ANC / Transparency control — large mode + strength buttons, clean layout
-//! - Page 2: Sound & Buds — Ultra Bass, EQ presets, Low Latency / Spatial / In-Ear, Find My Buds
+//! 3-page LVGL UI for CMF Buds 2 Plus, laid out for the CMF Watch Pro 2
+//! (466 x 466 px *round* AMOLED).
+//!
+//! Round-screen rule used for every row below: at a vertical distance `d` from the
+//! centre (233 px) the visible chord is `2*sqrt(233^2 - d^2)`. Row widths are chosen
+//! so that the row's top and bottom edge both fit inside that chord. The old layout
+//! used 436-446 px wide rows near the bottom, which were clipped by the circle.
+//!
+//! - Page 0: Music player (art tile, title/artist, seekbar, transport, volume)
+//! - Page 1: Noise control (mode + strength) and connection / battery line
+//! - Page 2: Sound & Buds (bass, EQ, toggles, find my buds)
 
 use crate::proto::{AncMode, BudsState};
 use cmf_wp2_app::lv::{
@@ -13,6 +20,7 @@ pub const FONT_LG: u8 = 0;
 pub const FONT_MD: u8 = 1;
 pub const FONT_SM: u8 = 2;
 
+// Palette (RGB565 values, same format as before)
 const BG_CARD: i32 = 0x18E3;
 const BG_PILL: i32 = 0x2966;
 const BG_PILL_PRESS: i32 = 0x4229;
@@ -20,14 +28,20 @@ const ACCENT: i32 = stock::ACCENT;
 const ACCENT_BLUE: i32 = 0x2D7F;
 const TEXT_MUTED: i32 = stock::GREY;
 const WHITE: i32 = stock::WHITE;
-const BG_ART: i32 = 0x1082; // dark placeholder colour for art box
+const BG_ART: i32 = 0x1082;
+
+// Button captions live in one place. They are plain ASCII on purpose: the stock
+// F28M/F24M/F18M fonts are not guaranteed to contain symbol glyphs, and a missing
+// glyph renders as an empty box. If you confirm your font has them, swap these.
+const TXT_PREV: &str = "|<";
+const TXT_NEXT: &str = ">|";
+const TXT_PLAY: &str = ">";
+const TXT_PAUSE: &str = "||";
 
 /// Actions fired by user interaction.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
-    // ANC page
     AncMode(AncMode),
-    // Music page — buttons
     PlayPause,
     Prev,
     Next,
@@ -35,7 +49,6 @@ pub enum Action {
     VolUp,
     /// Seek to this position in seconds (from slider drag).
     SeekChanged(u16),
-    // Sound & Buds page
     BassDown,
     BassUp,
     NextEq,
@@ -49,7 +62,7 @@ pub enum Action {
 
 pub struct Screen {
     pub pager: Pager<3>,
-    // ── Page 0: Music Player ──────────────────────────────────
+    // Page 0
     pub art_box: Obj,
     pub lbl_title: Obj,
     pub lbl_artist: Obj,
@@ -62,7 +75,7 @@ pub struct Screen {
     pub btn_vol_down: Obj,
     pub btn_vol_up: Obj,
     pub vol_slider: Obj,
-    // ── Page 1: ANC ───────────────────────────────────────────
+    // Page 1
     btn_anc: Obj,
     btn_transp: Obj,
     btn_off: Obj,
@@ -71,7 +84,8 @@ pub struct Screen {
     btn_high: Obj,
     btn_mid: Obj,
     btn_low: Obj,
-    // ── Page 2: Sound & Buds ──────────────────────────────────
+    lbl_info: Obj,
+    // Page 2
     btn_bass_down: Obj,
     lbl_bass: Obj,
     btn_bass_up: Obj,
@@ -108,14 +122,13 @@ where
     }
 }
 
-/// Create a rounded pill button with a centred label. Returns `(button, label)`.
+/// Rounded pill button with a centred label. Returns `(button, label)`.
 fn pill(
     b: &mut Batch,
     flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
     parent: Obj,
     w: i32,
     h: i32,
-    radius: i32,
     font: u8,
     text: &str,
 ) -> Result<(Obj, Obj), LvError> {
@@ -123,7 +136,7 @@ fn pill(
     step(b, flush, |b| {
         btn = b.create(Class::Btn, parent)?;
         b.size(btn, w, h)?;
-        b.style(btn, Prop::Radius, 0, radius)?;
+        b.style(btn, Prop::Radius, 0, h / 2)?; // fully rounded
         b.style(btn, Prop::BgColor, 0, BG_PILL)?;
         b.style(btn, Prop::BgOpa, 0, 255)?;
         b.style(btn, Prop::BgColor, stock::PRESSED, BG_PILL_PRESS)?;
@@ -139,29 +152,27 @@ fn pill(
         lbl = b.create(Class::Label, btn)?;
         b.style(lbl, Prop::TextFont, 0, font as i32)?;
         b.style(lbl, Prop::TextColor, 0, WHITE)?;
-        b.style(lbl, Prop::TextAlign, 0, 2)?; // center
+        b.style(lbl, Prop::TextAlign, 0, 2)?;
         b.text(lbl, text)?;
         b.align(lbl, Align::Center, 0, 0)
     })?;
     Ok((btn, lbl))
 }
 
-/// Create a horizontal flex row container.
+/// Horizontal flex row. `bg = Some(colour)` draws a rounded card behind it.
 fn row_box(
     b: &mut Batch,
     flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
     parent: Obj,
     w: i32,
     h: i32,
-    gap: i32,
     bg: Option<i32>,
-    radius: i32,
 ) -> Result<Obj, LvError> {
     let mut box_obj = ROOT;
     step(b, flush, |b| {
         box_obj = b.create(Class::Obj, parent)?;
         b.size(box_obj, w, h)?;
-        b.style(box_obj, Prop::Radius, 0, radius)?;
+        b.style(box_obj, Prop::Radius, 0, h / 2)?;
         if let Some(c) = bg {
             b.style(box_obj, Prop::BgColor, 0, c)?;
             b.style(box_obj, Prop::BgOpa, 0, 255)?;
@@ -172,14 +183,35 @@ fn row_box(
         for p in [Prop::PadTop, Prop::PadBottom, Prop::PadLeft, Prop::PadRight] {
             b.style(box_obj, p, 0, 0)?;
         }
-        b.style(box_obj, Prop::PadColumn, 0, gap)?;
         b.flex(box_obj, Flow::Row, FlexAlign::SpaceEvenly, FlexAlign::Center, FlexAlign::Center)?;
         b.flags(box_obj, &[], &[Flag::Scrollable])
     })?;
     Ok(box_obj)
 }
 
-/// Configure a page as a vertical flex column with consistent padding.
+/// Centered text label with given font/colour.
+fn text_label(
+    b: &mut Batch,
+    flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
+    parent: Obj,
+    w: i32,
+    font: u8,
+    color: i32,
+    text: &str,
+) -> Result<Obj, LvError> {
+    let mut l = ROOT;
+    step(b, flush, |b| {
+        l = b.create(Class::Label, parent)?;
+        b.size(l, w, CONTENT)?;
+        b.style(l, Prop::TextFont, 0, font as i32)?;
+        b.style(l, Prop::TextColor, 0, color)?;
+        b.style(l, Prop::TextAlign, 0, 2)?;
+        b.text(l, text)
+    })?;
+    Ok(l)
+}
+
+/// Vertical flex column page with consistent padding.
 fn make_col_page(
     b: &mut Batch,
     flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
@@ -198,8 +230,9 @@ fn make_col_page(
     })
 }
 
-/// Format seconds as `M:SS` into a fixed buffer. Returns slice length written.
+/// Format seconds as `M:SS` (capped at 99:59). Returns bytes written.
 fn fmt_time(buf: &mut [u8; 8], secs: u16) -> usize {
+    let secs = secs.min(99 * 60 + 59);
     let m = secs / 60;
     let s = secs % 60;
     let mut n = 0usize;
@@ -216,6 +249,19 @@ fn fmt_time(buf: &mut [u8; 8], secs: u16) -> usize {
     buf[n] = b'0' + (s % 10) as u8;
     n += 1;
     n
+}
+
+/// Shorten `src` to at most `max` characters, adding "..." when cut (labels have no
+/// auto-ellipsis here, so long titles used to run off the round screen).
+fn ellipsize<'a>(src: &'a str, max: usize, buf: &'a mut [u8; 80]) -> &'a str {
+    if src.chars().count() <= max {
+        return src;
+    }
+    let end = src.char_indices().nth(max).map(|(i, _)| i).unwrap_or(src.len());
+    let end = end.min(buf.len() - 3);
+    buf[..end].copy_from_slice(&src.as_bytes()[..end]);
+    buf[end..end + 3].copy_from_slice(b"...");
+    core::str::from_utf8(&buf[..end + 3]).unwrap_or("")
 }
 
 impl Screen {
@@ -242,167 +288,110 @@ impl Screen {
             Ok(())
         })?;
 
-        // ═══════════════════════════════════════════════════════════════════
-        // Page 0 — Music Player
-        //
-        // Layout budget (466px screen, ~20px pager dots at bottom → 446px usable):
-        //   pad_top=10  art=110  title≈34  artist≈28  seek=22  time≈22
-        //   transport=68  vol=50  pad_bottom=16  gaps=7×6=42
-        //   Total ≈ 10+110+34+28+22+22+68+50+16+42 = 402px  ✓
-        // ═══════════════════════════════════════════════════════════════════
+        // ═══ Page 0 - Music Player ═══════════════════════════════════════════
+        // y budget (466 round): pad 28 | art 96 | 8 | title 34 | 8 | artist 28 | 8 |
+        // seek 20 | 8 | time 22 | 8 | transport 64 | 8 | volume 48  => ends ~y390.
+        // Widest row (transport, 400) sits at y~270-334 where the chord is >= 420.
+        // Volume row (330) ends at y390 where the chord is ~344.
         let p0 = pager.pages[0];
-        make_col_page(b, flush, p0, 10, 6)?;
+        make_col_page(b, flush, p0, 28, 8)?;
 
-        // Art placeholder — 110×110, prominent rounded square
         let mut art_box = ROOT;
         step(b, flush, |b| {
             art_box = b.create(Class::Obj, p0)?;
-            b.size(art_box, 110, 110)?;
-            b.style(art_box, Prop::Radius, 0, 20)?;
+            b.size(art_box, 96, 96)?;
+            b.style(art_box, Prop::Radius, 0, 24)?;
             b.style(art_box, Prop::BgColor, 0, BG_ART)?;
             b.style(art_box, Prop::BgOpa, 0, 255)?;
             b.style(art_box, Prop::BorderWidth, 0, 0)?;
             b.flags(art_box, &[], &[Flag::Scrollable])
         })?;
 
-        // Track title — FONT_LG (28px), full width, white, centered
-        let mut lbl_title = ROOT;
-        step(b, flush, |b| {
-            lbl_title = b.create(Class::Label, p0)?;
-            b.size(lbl_title, 420, CONTENT)?;
-            b.style(lbl_title, Prop::TextFont, 0, FONT_LG as i32)?;
-            b.style(lbl_title, Prop::TextColor, 0, WHITE)?;
-            b.style(lbl_title, Prop::TextAlign, 0, 2)?;
-            b.text(lbl_title, "No media")
-        })?;
+        let lbl_title = text_label(b, flush, p0, 380, FONT_LG, WHITE, "No media")?;
+        let lbl_artist = text_label(b, flush, p0, 380, FONT_MD, TEXT_MUTED, "")?;
 
-        // Artist — FONT_MD (24px), muted, centered
-        let mut lbl_artist = ROOT;
-        step(b, flush, |b| {
-            lbl_artist = b.create(Class::Label, p0)?;
-            b.size(lbl_artist, 420, CONTENT)?;
-            b.style(lbl_artist, Prop::TextFont, 0, FONT_MD as i32)?;
-            b.style(lbl_artist, Prop::TextColor, 0, TEXT_MUTED)?;
-            b.style(lbl_artist, Prop::TextAlign, 0, 2)?;
-            b.text(lbl_artist, "")
-        })?;
-
-        // Seekbar — 426×22px, range 0..1000 (maps to full track duration)
         let mut seek_slider = ROOT;
         step(b, flush, |b| {
             seek_slider = b.create(Class::Slider, p0)?;
-            b.size(seek_slider, 426, 22)?;
+            b.size(seek_slider, 380, 20)?;
             b.style(seek_slider, Prop::BgColor, 0, BG_PILL)?;
             b.style(seek_slider, Prop::BgOpa, 0, 255)?;
-            b.style(seek_slider, Prop::Radius, 0, 11)?;
-            b.range(seek_slider, 0, 1000)?;  // CRITICAL: default is 0-100, we need 0-1000
+            b.style(seek_slider, Prop::Radius, 0, 10)?;
+            b.range(seek_slider, 0, 1000)?; // default is 0-100; we need 0-1000
             b.events(seek_slider, &[Ev::ValueChanged])
         })?;
 
-        // Time label — FONT_SM, muted, centered
-        let mut lbl_time = ROOT;
-        step(b, flush, |b| {
-            lbl_time = b.create(Class::Label, p0)?;
-            b.size(lbl_time, 426, CONTENT)?;
-            b.style(lbl_time, Prop::TextFont, 0, FONT_SM as i32)?;
-            b.style(lbl_time, Prop::TextColor, 0, TEXT_MUTED)?;
-            b.style(lbl_time, Prop::TextAlign, 0, 2)?;
-            b.text(lbl_time, "0:00 / 0:00")
-        })?;
+        let lbl_time = text_label(b, flush, p0, 300, FONT_SM, TEXT_MUTED, "0:00 / 0:00")?;
 
-        // Transport row: << | >  | >>   (68px tall card, FONT_LG)
-        let r_transport = row_box(b, flush, p0, 436, 68, 8, Some(BG_CARD), 32)?;
-        let (btn_prev, _) = pill(b, flush, r_transport, 110, 54, 24, FONT_LG, "|<")?;
-        let (btn_play, lbl_play) = pill(b, flush, r_transport, 170, 54, 24, FONT_LG, ">")?;
-        let (btn_next, _) = pill(b, flush, r_transport, 110, 54, 24, FONT_LG, ">|")?;
+        let r_transport = row_box(b, flush, p0, 400, 64, Some(BG_CARD))?;
+        let (btn_prev, _) = pill(b, flush, r_transport, 96, 52, FONT_LG, TXT_PREV)?;
+        let (btn_play, lbl_play) = pill(b, flush, r_transport, 132, 52, FONT_LG, TXT_PLAY)?;
+        let (btn_next, _) = pill(b, flush, r_transport, 96, 52, FONT_LG, TXT_NEXT)?;
 
-        // Volume row: - [slider] +   (50px tall, card bg)
-        let r_vol = row_box(b, flush, p0, 436, 50, 6, Some(BG_CARD), 28)?;
-        let (btn_vol_down, _) = pill(b, flush, r_vol, 60, 40, 18, FONT_LG, "-")?;
+        let r_vol = row_box(b, flush, p0, 330, 48, Some(BG_CARD))?;
+        let (btn_vol_down, _) = pill(b, flush, r_vol, 52, 38, FONT_LG, "-")?;
         let mut vol_slider = ROOT;
         step(b, flush, |b| {
             vol_slider = b.create(Class::Slider, r_vol)?;
-            b.size(vol_slider, 268, 14)?;
+            b.size(vol_slider, 180, 12)?;
             b.style(vol_slider, Prop::BgColor, 0, BG_PILL)?;
             b.style(vol_slider, Prop::BgOpa, 0, 255)?;
-            b.style(vol_slider, Prop::Radius, 0, 7)?;
+            b.style(vol_slider, Prop::Radius, 0, 6)?;
             b.events(vol_slider, &[Ev::ValueChanged])
         })?;
-        let (btn_vol_up, _) = pill(b, flush, r_vol, 60, 40, 18, FONT_LG, "+")?;
+        let (btn_vol_up, _) = pill(b, flush, r_vol, 52, 38, FONT_LG, "+")?;
 
-        // ═══════════════════════════════════════════════════════════════════
-        // Page 1 — Noise Control  (large, easy-to-tap buttons)
-        //
-        // Three mode pills + optional 4 strength pills.
-        // Design: big card rows, font_LG (28px) for modes, font_MD for strength.
-        // ═══════════════════════════════════════════════════════════════════
+        // ═══ Page 1 - Noise Control ══════════════════════════════════════════
+        // heading 30 | 18 | modes 96 | 18 | strength 64 | 18 | info 22, starting y92.
         flush(b)?;
         let p1 = pager.pages[1];
-        // Vertical centering: heading≈30 + gap20 + main_row100 + gap20 + strength68 = 238
-        // pad_top = (466-238)/2 ≈ 114 → use 100 for a touch above-centre feel
-        make_col_page(b, flush, p1, 100, 20)?;
+        make_col_page(b, flush, p1, 92, 18)?;
 
-        // Heading
-        step(b, flush, |b| {
-            let h = b.create(Class::Label, p1)?;
-            b.size(h, 300, CONTENT)?;
-            b.style(h, Prop::TextFont, 0, FONT_MD as i32)?;
-            b.style(h, Prop::TextColor, 0, ACCENT)?;
-            b.style(h, Prop::TextAlign, 0, 2)?;
-            b.text(h, "Noise Control")
-        })?;
+        text_label(b, flush, p1, 300, FONT_MD, ACCENT, "Noise Control")?;
 
-        // Main mode row: ANC | Transp | Off  (100px tall, font LG)
-        let r_main = row_box(b, flush, p1, 446, 100, 10, Some(BG_CARD), 36)?;
-        let (btn_anc, _) = pill(b, flush, r_main, 134, 82, 30, FONT_LG, "ANC")?;
-        let (btn_transp, _) = pill(b, flush, r_main, 134, 82, 30, FONT_LG, "Transp")?;
-        let (btn_off, _) = pill(b, flush, r_main, 134, 82, 30, FONT_LG, "Off")?;
+        let r_main = row_box(b, flush, p1, 410, 96, Some(BG_CARD))?;
+        let (btn_anc, _) = pill(b, flush, r_main, 124, 78, FONT_LG, "ANC")?;
+        let (btn_transp, _) = pill(b, flush, r_main, 124, 78, FONT_LG, "Transp")?;
+        let (btn_off, _) = pill(b, flush, r_main, 124, 78, FONT_LG, "Off")?;
 
-        // Strength row: Adapt | High | Mid | Low  (68px tall, shown only in ANC mode)
-        let anc_lvl_row = row_box(b, flush, p1, 446, 68, 8, None, 0)?;
-        let (btn_adapt, _) = pill(b, flush, anc_lvl_row, 104, 56, 24, FONT_MD, "Adapt")?;
-        let (btn_high, _) = pill(b, flush, anc_lvl_row, 104, 56, 24, FONT_MD, "High")?;
-        let (btn_mid, _) = pill(b, flush, anc_lvl_row, 104, 56, 24, FONT_MD, "Mid")?;
-        let (btn_low, _) = pill(b, flush, anc_lvl_row, 104, 56, 24, FONT_MD, "Low")?;
+        let anc_lvl_row = row_box(b, flush, p1, 410, 64, None)?;
+        let (btn_adapt, _) = pill(b, flush, anc_lvl_row, 96, 52, FONT_MD, "Adapt")?;
+        let (btn_high, _) = pill(b, flush, anc_lvl_row, 96, 52, FONT_MD, "High")?;
+        let (btn_mid, _) = pill(b, flush, anc_lvl_row, 96, 52, FONT_MD, "Mid")?;
+        let (btn_low, _) = pill(b, flush, anc_lvl_row, 96, 52, FONT_MD, "Low")?;
 
-        // ═══════════════════════════════════════════════════════════════════
-        // Page 2 — Sound & Buds
-        // ═══════════════════════════════════════════════════════════════════
+        let lbl_info = text_label(b, flush, p1, 380, FONT_SM, TEXT_MUTED, "")?;
+
+        // ═══ Page 2 - Sound & Buds ═══════════════════════════════════════════
+        // heading 30 | 10 | bass 64 | eq 54 | toggles 58 | find 58, starting y50 (ends ~y354).
         let p2 = pager.pages[2];
-        make_col_page(b, flush, p2, 34, 10)?;
+        make_col_page(b, flush, p2, 50, 10)?;
 
-        step(b, flush, |b| {
-            let h = b.create(Class::Label, p2)?;
-            b.size(h, 280, CONTENT)?;
-            b.style(h, Prop::TextFont, 0, FONT_MD as i32)?;
-            b.style(h, Prop::TextColor, 0, ACCENT)?;
-            b.style(h, Prop::TextAlign, 0, 2)?;
-            b.text(h, "Sound & Buds")
-        })?;
+        text_label(b, flush, p2, 260, FONT_MD, ACCENT, "Sound & Buds")?;
 
-        let r_bass = row_box(b, flush, p2, 384, 68, 8, Some(BG_CARD), 28)?;
-        let (btn_bass_down, _) = pill(b, flush, r_bass, 84, 54, 20, FONT_LG, "-")?;
+        let r_bass = row_box(b, flush, p2, 350, 64, Some(BG_CARD))?;
+        let (btn_bass_down, _) = pill(b, flush, r_bass, 76, 50, FONT_LG, "-")?;
         let mut lbl_bass = ROOT;
         step(b, flush, |b| {
             lbl_bass = b.create(Class::Label, r_bass)?;
-            b.size(lbl_bass, 180, CONTENT)?;
+            b.size(lbl_bass, 150, CONTENT)?;
             b.style(lbl_bass, Prop::TextFont, 0, FONT_MD as i32)?;
             b.style(lbl_bass, Prop::TextAlign, 0, 2)?;
             b.text(lbl_bass, "Bass: 2/5")
         })?;
-        let (btn_bass_up, _) = pill(b, flush, r_bass, 84, 54, 20, FONT_LG, "+")?;
+        let (btn_bass_up, _) = pill(b, flush, r_bass, 76, 50, FONT_LG, "+")?;
 
-        let (btn_eq, lbl_eq) = pill(b, flush, p2, 384, 62, 28, FONT_MD, "EQ: Pop")?;
+        let (btn_eq, lbl_eq) = pill(b, flush, p2, 350, 54, FONT_MD, "EQ: Pop")?;
 
-        let r_tog = row_box(b, flush, p2, 396, 66, 8, None, 0)?;
-        let (btn_lag, lbl_lag) = pill(b, flush, r_tog, 122, 56, 22, FONT_SM, "Lag Off")?;
-        let (btn_spatial, lbl_spatial) = pill(b, flush, r_tog, 122, 56, 22, FONT_SM, "Spat Off")?;
-        let (btn_inear, lbl_inear) = pill(b, flush, r_tog, 122, 56, 22, FONT_SM, "Ear On")?;
+        let r_tog = row_box(b, flush, p2, 400, 58, None)?;
+        let (btn_lag, lbl_lag) = pill(b, flush, r_tog, 120, 52, FONT_SM, "Lag Off")?;
+        let (btn_spatial, lbl_spatial) = pill(b, flush, r_tog, 120, 52, FONT_SM, "Spat Off")?;
+        let (btn_inear, lbl_inear) = pill(b, flush, r_tog, 120, 52, FONT_SM, "Ear On")?;
 
-        let r_find = row_box(b, flush, p2, 370, 62, 8, Some(BG_CARD), 28)?;
-        let (btn_ring_l, _) = pill(b, flush, r_find, 110, 48, 20, FONT_SM, "Ring L")?;
-        let (btn_ring_r, _) = pill(b, flush, r_find, 110, 48, 20, FONT_SM, "Ring R")?;
-        let (btn_ring_stop, _) = pill(b, flush, r_find, 110, 48, 20, FONT_SM, "Stop")?;
+        let r_find = row_box(b, flush, p2, 360, 58, Some(BG_CARD))?;
+        let (btn_ring_l, _) = pill(b, flush, r_find, 104, 44, FONT_SM, "Ring L")?;
+        let (btn_ring_r, _) = pill(b, flush, r_find, 104, 44, FONT_SM, "Ring R")?;
+        let (btn_ring_stop, _) = pill(b, flush, r_find, 104, 44, FONT_SM, "Stop")?;
 
         let scr = Self {
             pager,
@@ -426,6 +415,7 @@ impl Screen {
             btn_high,
             btn_mid,
             btn_low,
+            lbl_info,
             btn_bass_down,
             lbl_bass,
             btn_bass_up,
@@ -447,26 +437,21 @@ impl Screen {
     }
 
     /// Map a fired widget handle to an `Action`.
-    /// `slider_value` is passed for SeekChanged (the slider's current value from the event).
     pub fn action_for(&self, handle: u16, slider_value: i32, s: &BudsState) -> Option<Action> {
         let h = Obj(handle);
-        // Music page
         if h == self.btn_play { return Some(Action::PlayPause); }
         if h == self.btn_prev { return Some(Action::Prev); }
         if h == self.btn_next { return Some(Action::Next); }
         if h == self.btn_vol_down { return Some(Action::VolDown); }
         if h == self.btn_vol_up { return Some(Action::VolUp); }
         if h == self.seek_slider {
-            // slider_value is 0..1000; map back to seconds
             let dur = s.dur_sec as i32;
             let pos = if dur > 0 { ((slider_value * dur) / 1000) as u16 } else { 0 };
             return Some(Action::SeekChanged(pos));
         }
         if h == self.vol_slider {
-            // Volume slider changes handled directly in main.rs via is_vol_slider()
-            return None;
+            return None; // handled in main.rs via is_vol_slider()
         }
-        // ANC page
         if h == self.btn_anc {
             let mode = if s.last_anc.is_anc() { s.last_anc } else { AncMode::AncAdaptive };
             return Some(Action::AncMode(mode));
@@ -477,7 +462,6 @@ impl Screen {
         if h == self.btn_high { return Some(Action::AncMode(AncMode::AncHigh)); }
         if h == self.btn_mid { return Some(Action::AncMode(AncMode::AncMid)); }
         if h == self.btn_low { return Some(Action::AncMode(AncMode::AncLow)); }
-        // Sound & Buds page
         if h == self.btn_bass_down { return Some(Action::BassDown); }
         if h == self.btn_bass_up { return Some(Action::BassUp); }
         if h == self.btn_eq { return Some(Action::NextEq); }
@@ -490,7 +474,6 @@ impl Screen {
         None
     }
 
-    /// Returns true if `handle` is the volume slider (for special handling in main.rs).
     pub fn is_vol_slider(&self, handle: u16) -> bool {
         Obj(handle) == self.vol_slider
     }
@@ -506,66 +489,72 @@ impl Screen {
         self.update_sound(b, s, flush)
     }
 
-    // ── Page 0 music update ─────────────────────────────────────────────────
     fn update_music(
         &self,
         b: &mut Batch,
         s: &BudsState,
         flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
     ) -> Result<(), LvError> {
-        // Art box tint: accent when active, dark otherwise
-        let art_color = if s.media_active { ACCENT } else { BG_ART };
+        // Art tile: average cover colour when artwork arrived, accent while playing,
+        // dark placeholder otherwise.
+        let art_color = if s.art_ready {
+            s.art_tint as i32
+        } else if s.media_active {
+            ACCENT
+        } else {
+            BG_ART
+        };
         step(b, flush, |b| b.style(self.art_box, Prop::BgColor, 0, art_color))?;
 
-        // Title / artist labels
-        let title = if s.title_len > 0 {
-            s.track_title_str()
+        let mut tb = [0u8; 80];
+        let title = if s.media_active && s.title_len > 0 {
+            ellipsize(s.track_title_str(), 24, &mut tb)
         } else if s.media_active {
             "Playing"
         } else {
             "No media"
         };
         step(b, flush, |b| b.text(self.lbl_title, title))?;
-        let artist = if s.artist_len > 0 { s.track_artist_str() } else { "" };
+
+        let mut ab = [0u8; 80];
+        let artist = if s.media_active && s.artist_len > 0 {
+            ellipsize(s.track_artist_str(), 28, &mut ab)
+        } else {
+            ""
+        };
         step(b, flush, |b| b.text(self.lbl_artist, artist))?;
 
-        // Seek slider (map pos_sec / dur_sec → 0..1000)
-        // Range is 0..1000 — set both on each update to guard against LVGL state resets.
-        let seek_val = if s.dur_sec > 0 {
-            ((s.pos_sec as u32 * 1000) / s.dur_sec as u32) as i32
-        } else {
-            0
-        };
-        step(b, flush, |b| {
-            b.range(self.seek_slider, 0, 1000)?;
-            b.value(self.seek_slider, seek_val, false)
-        })?;
+        // Seek slider (0..1000). While the user is dragging we must not move the knob.
+        if !s.seek_lock {
+            let seek_val = if s.dur_sec > 0 {
+                ((s.pos_sec as u32 * 1000) / s.dur_sec as u32).min(1000) as i32
+            } else {
+                0
+            };
+            step(b, flush, |b| {
+                b.range(self.seek_slider, 0, 1000)?;
+                b.value(self.seek_slider, seek_val, false)
+            })?;
+        }
 
-        // Time label "1:23 / 3:45"
+        // "1:23 / 3:45"
         let mut tbuf = [0u8; 20];
-        let pos_n = {
-            let mut tmp = [0u8; 8];
-            let n = fmt_time(&mut tmp, s.pos_sec);
-            tbuf[..n].copy_from_slice(&tmp[..n]);
-            n
-        };
-        tbuf[pos_n] = b' ';
-        tbuf[pos_n + 1] = b'/';
-        tbuf[pos_n + 2] = b' ';
-        let dur_n = {
-            let mut tmp = [0u8; 8];
-            let n = fmt_time(&mut tmp, s.dur_sec);
-            tbuf[pos_n + 3..pos_n + 3 + n].copy_from_slice(&tmp[..n]);
-            n
-        };
+        let mut tmp = [0u8; 8];
+        let pos_n = fmt_time(&mut tmp, s.pos_sec);
+        tbuf[..pos_n].copy_from_slice(&tmp[..pos_n]);
+        tbuf[pos_n..pos_n + 3].copy_from_slice(b" / ");
+        let dur_n = fmt_time(&mut tmp, s.dur_sec);
+        tbuf[pos_n + 3..pos_n + 3 + dur_n].copy_from_slice(&tmp[..dur_n]);
         let time_str = core::str::from_utf8(&tbuf[..pos_n + 3 + dur_n]).unwrap_or("0:00 / 0:00");
         step(b, flush, |b| b.text(self.lbl_time, time_str))?;
 
-        // Play/Pause icon: ">" when stopped, "||" when playing
-        let play_txt = if s.playing { "||" } else { ">" };
-        step(b, flush, |b| b.text(self.lbl_play, play_txt))?;
+        // Play button: accent + pause glyph when playing.
+        let play_txt = if s.playing { TXT_PAUSE } else { TXT_PLAY };
+        step(b, flush, |b| {
+            b.text(self.lbl_play, play_txt)?;
+            b.style(self.btn_play, Prop::BgColor, 0, if s.playing { ACCENT } else { BG_PILL })
+        })?;
 
-        // Volume slider
         let vol_max = s.max_volume.max(1) as i32;
         let vol_val = s.volume.min(s.max_volume) as i32;
         step(b, flush, |b| {
@@ -576,14 +565,12 @@ impl Screen {
         Ok(())
     }
 
-    // ── Page 1 ANC update ───────────────────────────────────────────────────
     fn update_anc(
         &self,
         b: &mut Batch,
         s: &BudsState,
         flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
     ) -> Result<(), LvError> {
-        // Highlight the active mode button
         let mode_btns = [
             (self.btn_anc, s.anc.is_anc(), ACCENT),
             (self.btn_transp, s.anc == AncMode::Transparency, ACCENT_BLUE),
@@ -595,13 +582,12 @@ impl Screen {
             })?;
         }
 
-        // Show strength row only when ANC is active
         let show_lvl = s.anc.is_anc();
         step(b, flush, |b| {
             b.flags(
                 self.anc_lvl_row,
-                if show_lvl { &[] } else { &[Flag::Hidden] },   // set Hidden when off/transp
-                if show_lvl { &[Flag::Hidden] } else { &[] },   // clear Hidden when ANC on
+                if show_lvl { &[] } else { &[Flag::Hidden] },
+                if show_lvl { &[Flag::Hidden] } else { &[] },
             )
         })?;
 
@@ -619,17 +605,27 @@ impl Screen {
             }
         }
 
+        // Connection / battery status line.
+        let mut bat = [0u8; 32];
+        let info = if !s.bridge_online {
+            "Phone bridge offline"
+        } else if !s.buds_connected {
+            "Buds disconnected"
+        } else {
+            s.fmt_battery_line(&mut bat)
+        };
+        step(b, flush, |b| b.text(self.lbl_info, info))?;
+
         Ok(())
     }
 
-    // ── Page 2 Sound & Buds update ──────────────────────────────────────────
     fn update_sound(
         &self,
         b: &mut Batch,
         s: &BudsState,
         flush: &mut impl FnMut(&mut Batch) -> Result<(), LvError>,
     ) -> Result<(), LvError> {
-        let mut bass_buf = [b'B', b'a', b's', b's', b':', b' ', b'0', b'/', b'5'];
+        let mut bass_buf = *b"Bass: 0/5";
         bass_buf[6] = b'0' + s.bass.min(5);
         let bass_str = core::str::from_utf8(&bass_buf).unwrap_or("Bass");
         step(b, flush, |b| b.text(self.lbl_bass, bass_str))?;
@@ -688,6 +684,25 @@ mod tests {
     }
 
     #[test]
+    fn ellipsize_cuts_on_char_boundary() {
+        let mut buf = [0u8; 80];
+        assert_eq!(ellipsize("short", 24, &mut buf), "short");
+        let mut buf = [0u8; 80];
+        assert_eq!(ellipsize("abcdefghij", 4, &mut buf), "abcd...");
+        let mut buf = [0u8; 80];
+        assert_eq!(ellipsize("ééééé", 2, &mut buf), "éé...");
+    }
+
+    #[test]
+    fn fmt_time_caps_and_formats() {
+        let mut t = [0u8; 8];
+        let n = fmt_time(&mut t, 83);
+        assert_eq!(&t[..n], b"1:23");
+        let n = fmt_time(&mut t, u16::MAX);
+        assert_eq!(&t[..n], b"99:59");
+    }
+
+    #[test]
     fn screen_build_and_update_pass_lvcmd_validator() {
         let mut s = BudsState::new();
         s.apply_msg(b"!state 1 5 95 90 70");
@@ -737,7 +752,6 @@ mod tests {
             &mut |b| validate_and_apply(b, &mut table),
         )
         .unwrap();
-        // slider value 500 / 1000 = 50% of 200s = 100s
         let act = scr.action_for(scr.seek_slider.0, 500, &s);
         assert_eq!(act, Some(Action::SeekChanged(100)));
     }
@@ -755,4 +769,22 @@ mod tests {
         scr.update(&mut batch, &s, &mut |b| validate_and_apply(b, &mut table)).unwrap();
         validate_and_apply(&mut batch, &mut table).unwrap();
     }
+
+    #[test]
+    fn long_title_and_seek_lock_update_ok() {
+        let mut s = BudsState::new();
+        let mut batch = Batch::with_buf(Box::leak(Box::new([0; BUF])));
+        load_fonts(&mut batch).unwrap();
+        batch.clear();
+        let mut table = Table::new();
+        let scr = Screen::build(&mut batch, &s, &mut |b| validate_and_apply(b, &mut table)).unwrap();
+        s.media_active = true;
+        s.track_title[..TRACK_LONG.len()].copy_from_slice(TRACK_LONG);
+        s.title_len = TRACK_LONG.len() as u8;
+        s.seek_lock = true;
+        scr.update(&mut batch, &s, &mut |b| validate_and_apply(b, &mut table)).unwrap();
+        validate_and_apply(&mut batch, &mut table).unwrap();
+    }
+
+    const TRACK_LONG: &[u8] = b"A Very Long Track Title That Will Not Fit Here";
 }

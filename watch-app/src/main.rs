@@ -16,7 +16,7 @@ fn main() {}
 mod device {
     use crate::proto::{self, BudsState, MSG_HELLO, SAVE_LEN, media_op};
     use crate::screen::{Action, Screen, load_fonts};
-    use cmf_wp2_app::lv::Batch;
+    use cmf_wp2_app::lv::{Batch, Obj};
     use cmf_wp2_app::{
         Api, BUTTON, Column, LV, MEDIA, MEDIA_NEXT, MEDIA_PAUSE, MEDIA_PLAY, MEDIA_PREV,
         MEDIA_VOLUME_DOWN, MEDIA_VOLUME_UP, MESSAGE, MSG_MAX, PAUSE, RESUME,
@@ -33,12 +33,34 @@ mod device {
     /// LV_EVENT_VALUE_CHANGED native LVGL code.
     const VALUE_CHANGED: i16 = 28;
     const HELLO_RETRY_MS: u32 = 10_000;
-    /// Request artwork refresh interval when art_gen is non-zero but art not ready.
+    /// If the phone has been silent this long, send a hello to force a re-sync.
+    const STALE_RESYNC_MS: u32 = 45_000;
     const ART_REQUEST_INTERVAL_MS: u32 = 3_000;
+    /// Minimum gap between CB1K seek frames while dragging.
+    const SEEK_SEND_MS: u32 = 250;
+    /// After the last drag event, keep the user's seek position this long so a
+    /// status frame carrying the old position does not snap the knob back.
+    const SEEK_HOLD_MS: u32 = 2_000;
 
-    fn save_state(api: &Api, s: &BudsState) {
+    fn elapsed(now: u32, since: u32, ms: u32) -> bool {
+        now.wrapping_sub(since) >= ms
+    }
+
+    /// Persist only when the saved blob really changed. Previously every status frame
+    /// (including the once-per-second playback position tick) rewrote NAND.
+    fn save_if_changed(api: &Api, s: &BudsState, last: &mut [u8; SAVE_LEN]) {
         let blob = s.encode_save();
-        let _ = api.save(&blob);
+        if blob != *last {
+            let _ = api.save(&blob);
+            *last = blob;
+        }
+    }
+
+    /// Bump the sequence number, build a frame and send it, storing the return code.
+    fn tx<T: AsRef<[u8]>>(api: &Api, seq: &mut u8, rc: &mut i32, build: impl FnOnce(u8) -> T) {
+        *seq = seq.wrapping_add(1);
+        let frame = build(*seq);
+        *rc = api.send(frame.as_ref());
     }
 
     fn update_widget(api: &Api, s: &BudsState) {
@@ -85,6 +107,7 @@ mod device {
         if n > 0 {
             state.load_save(&stored[..n as usize]);
         }
+        let mut last_saved = state.encode_save();
 
         let mut flush = |b: &mut Batch| b.submit(&lv);
         let scr = match Screen::build(&mut batch, &state, &mut flush) {
@@ -97,7 +120,12 @@ mod device {
         let mut seq = 0u8;
         let mut dirty = false;
         let mut last_hello = api.now();
+        let mut last_rx = api.now();
         let mut last_art_req: u32 = 0;
+        // Seek drag throttling
+        let mut pending_seek: Option<u16> = None;
+        let mut last_seek_tx = api.now().wrapping_sub(SEEK_SEND_MS);
+        let mut last_seek_touch = api.now();
         let _ = api.send(MSG_HELLO);
 
         update_widget(api, &state);
@@ -107,16 +135,20 @@ mod device {
             motor.update();
             let mut rx = [0u8; MSG_MAX];
             while let Some(msg) = api.recv(&mut rx) {
+                last_rx = api.now();
                 if state.apply_msg(msg) {
-                    save_state(api, &state);
+                    save_if_changed(api, &state, &mut last_saved);
                     dirty = true;
                 }
             }
 
             let now = api.now();
 
-            // Periodic hello if bridge has gone offline
-            if !state.bridge_online && now.wrapping_sub(last_hello) >= HELLO_RETRY_MS {
+            // Hello while the bridge is offline, or a re-sync if it has gone quiet.
+            let stale = state.bridge_online && elapsed(now, last_rx, STALE_RESYNC_MS);
+            if (!state.bridge_online && elapsed(now, last_hello, HELLO_RETRY_MS))
+                || (stale && elapsed(now, last_hello, STALE_RESYNC_MS))
+            {
                 let _ = api.send(MSG_HELLO);
                 last_hello = now;
             }
@@ -125,11 +157,25 @@ mod device {
             if state.art_gen != 0
                 && !state.art_ready
                 && state.bridge_online
-                && now.wrapping_sub(last_art_req) >= ART_REQUEST_INTERVAL_MS
+                && elapsed(now, last_art_req, ART_REQUEST_INTERVAL_MS)
             {
-                seq = seq.wrapping_add(1);
-                let _ = api.send(&proto::cmd_art_request(seq, state.art_gen));
+                let gen = state.art_gen;
+                tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_art_request(s, gen));
                 last_art_req = now;
+            }
+
+            // Flush a trailing seek position (the last drag event may have been throttled).
+            if let Some(pos) = pending_seek {
+                if elapsed(now, last_seek_tx, SEEK_SEND_MS) {
+                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_seek(s, pos));
+                    last_seek_tx = now;
+                    pending_seek = None;
+                }
+            }
+            // Release the seek lock a moment after the user stops dragging.
+            if state.seek_lock && pending_seek.is_none() && elapsed(now, last_seek_touch, SEEK_HOLD_MS) {
+                state.seek_lock = false;
+                dirty = true;
             }
 
             if dirty {
@@ -143,7 +189,10 @@ mod device {
                 }
             }
 
-            let wait = motor.wait().map_or(250, |m| m.min(250));
+            let mut wait = motor.wait().map_or(250, |m| m.min(250));
+            if pending_seek.is_some() || state.seek_lock {
+                wait = wait.min(100);
+            }
             let Some(e) = api.event(wait) else {
                 continue;
             };
@@ -174,162 +223,168 @@ mod device {
                     dirty = true;
                 }
                 MEDIA => {
-                    // MEDIA event from watch OS: e.x=1 means playing, e.y=1 means available.
-                    // We also track this from the 22-byte CB1= frame; this is a secondary source.
-                    state.playing = e.x != 0;
-                    state.media_available = e.y != 0;
-                    dirty = true;
+                    // Watch-OS media event. The phone's CB1= status frame is authoritative
+                    // when the bridge is online, so only use this as the offline fallback.
+                    if !state.bridge_online {
+                        state.playing = e.x != 0;
+                        state.media_available = e.y != 0;
+                        dirty = true;
+                    }
                 }
                 LV => {
                     if let Ok(Some(_)) = pager.event(&mut batch, &e) {
                         let _ = flush(&mut batch);
                     }
 
-                    // Volume slider (special: ValueChanged, not Clicked)
+                    // Volume slider: send only when the integer step actually changes.
                     if e.y == VALUE_CHANGED && scr.is_vol_slider(e.x as u16) {
                         let vol = (e.delta as i32).max(0).min(state.max_volume as i32) as u8;
-                        // Send CB1V to bridge so phone sets media volume
-                        seq = seq.wrapping_add(1);
-                        state.send_rc = api.send(&proto::cmd_set_volume(seq, vol));
-                        // Also try native media volume key fallback (some loaders support it)
-                        if vol > state.volume {
-                            let _ = api.media_key(MEDIA_VOLUME_UP);
-                        } else if vol < state.volume {
-                            let _ = api.media_key(MEDIA_VOLUME_DOWN);
+                        if vol != state.volume {
+                            if state.bridge_online {
+                                tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_set_volume(s, vol));
+                            } else if vol > state.volume {
+                                state.media_rc = api.media_key(MEDIA_VOLUME_UP);
+                            } else {
+                                state.media_rc = api.media_key(MEDIA_VOLUME_DOWN);
+                            }
+                            state.volume = vol;
+                            dirty = true;
                         }
-                        state.volume = vol;
-                        dirty = true;
                         continue;
                     }
 
-                    // Seek slider (ValueChanged)
+                    // Seek slider: throttle BLE frames, keep knob where the user put it.
                     if e.y == VALUE_CHANGED && Obj(e.x as u16) == scr.seek_slider {
-                        let slider_val = e.delta as i32; // 0..1000
+                        let slider_val = (e.delta as i32).clamp(0, 1000);
                         let dur = state.dur_sec as i32;
                         let pos_sec = if dur > 0 { ((slider_val * dur) / 1000) as u16 } else { 0 };
-                        seq = seq.wrapping_add(1);
-                        state.send_rc = api.send(&proto::cmd_seek(seq, pos_sec));
                         state.pos_sec = pos_sec;
-                        dirty = true;
+                        state.seek_lock = true;
+                        last_seek_touch = api.now();
+                        if elapsed(last_seek_touch, last_seek_tx, SEEK_SEND_MS) {
+                            tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_seek(s, pos_sec));
+                            last_seek_tx = last_seek_touch;
+                            pending_seek = None;
+                        } else {
+                            pending_seek = Some(pos_sec);
+                        }
+                        // The slider already shows the new value; no relayout needed.
                         continue;
                     }
 
                     if e.y == CLICKED {
                         if let Some(act) = scr.action_for(e.x as u16, e.delta as i32, &state) {
                             motor.play(TICK);
+                            // Media actions: when the phone bridge is online it is the single
+                            // source of truth. The old code ALSO fired the watch's native media
+                            // key, so the phone received two commands (play/pause toggled twice
+                            // = nothing happened; next skipped two tracks). The native key is
+                            // now used only as an offline fallback.
+                            let online = state.bridge_online;
                             match act {
                                 Action::AncMode(mode) => {
                                     state.set_anc(mode);
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'A', seq, mode as u8));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'A', s, mode as u8));
                                 }
                                 Action::PlayPause => {
-                                    // Send via bridge (CB1M toggle)
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_media(seq, media_op::TOGGLE));
-                                    // Also fire native media key as fallback
-                                    let cmd = if state.playing { MEDIA_PAUSE } else { MEDIA_PLAY };
-                                    let _ = api.media_key(cmd);
-                                    // Optimistically flip — confirmed/corrected by next CB1= status frame
+                                    if online {
+                                        tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_media(s, media_op::TOGGLE));
+                                    } else {
+                                        let cmd = if state.playing { MEDIA_PAUSE } else { MEDIA_PLAY };
+                                        state.media_rc = api.media_key(cmd);
+                                    }
+                                    // Optimistic flip; the next CB1= status frame corrects it.
                                     state.playing = !state.playing;
-                                    dirty = true;
                                 }
                                 Action::Prev => {
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_media(seq, media_op::PREV));
-                                    let _ = api.media_key(MEDIA_PREV);
-                                    dirty = true;
+                                    if online {
+                                        tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_media(s, media_op::PREV));
+                                    } else {
+                                        state.media_rc = api.media_key(MEDIA_PREV);
+                                    }
                                 }
                                 Action::Next => {
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_media(seq, media_op::NEXT));
-                                    let _ = api.media_key(MEDIA_NEXT);
-                                    dirty = true;
+                                    if online {
+                                        tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_media(s, media_op::NEXT));
+                                    } else {
+                                        state.media_rc = api.media_key(MEDIA_NEXT);
+                                    }
                                 }
                                 Action::VolDown => {
-                                    state.media_rc = api.media_key(MEDIA_VOLUME_DOWN);
-                                    // Also send via bridge
                                     let new_vol = state.volume.saturating_sub(1);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_set_volume(seq, new_vol));
-                                    dirty = true;
+                                    if online {
+                                        tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_set_volume(s, new_vol));
+                                    } else {
+                                        state.media_rc = api.media_key(MEDIA_VOLUME_DOWN);
+                                    }
+                                    state.volume = new_vol;
                                 }
                                 Action::VolUp => {
-                                    state.media_rc = api.media_key(MEDIA_VOLUME_UP);
-                                    let new_vol = (state.volume + 1).min(state.max_volume);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_set_volume(seq, new_vol));
-                                    dirty = true;
+                                    let new_vol = state.volume.saturating_add(1).min(state.max_volume);
+                                    if online {
+                                        tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_set_volume(s, new_vol));
+                                    } else {
+                                        state.media_rc = api.media_key(MEDIA_VOLUME_UP);
+                                    }
+                                    state.volume = new_vol;
                                 }
                                 Action::SeekChanged(pos) => {
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_seek(seq, pos));
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_seek(s, pos));
                                     state.pos_sec = pos;
-                                    dirty = true;
                                 }
                                 Action::BassDown => {
                                     state.bass = state.bass.saturating_sub(1);
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'B', seq, state.bass));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.bass;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'B', s, v));
                                 }
                                 Action::BassUp => {
                                     state.bass = (state.bass + 1).min(5);
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'B', seq, state.bass));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.bass;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'B', s, v));
                                 }
                                 Action::NextEq => {
                                     state.eq = state.eq.next();
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'E', seq, state.eq as u8));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.eq as u8;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'E', s, v));
                                 }
                                 Action::ToggleLowLatency => {
                                     state.low_latency = !state.low_latency;
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'L', seq, state.low_latency as u8));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.low_latency as u8;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'L', s, v));
                                 }
                                 Action::ToggleSpatial => {
                                     state.spatial = !state.spatial;
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'S', seq, state.spatial as u8));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.spatial as u8;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'S', s, v));
                                 }
                                 Action::ToggleInEar => {
                                     state.in_ear = !state.in_ear;
-                                    save_state(api, &state);
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'I', seq, state.in_ear as u8));
-                                    dirty = true;
+                                    save_if_changed(api, &state, &mut last_saved);
+                                    let v = state.in_ear as u8;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'I', s, v));
                                 }
                                 Action::FindLeft => {
                                     state.ring_mask ^= 1;
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'F', seq, state.ring_mask));
-                                    dirty = true;
+                                    let v = state.ring_mask;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'F', s, v));
                                 }
                                 Action::FindRight => {
                                     state.ring_mask ^= 2;
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'F', seq, state.ring_mask));
-                                    dirty = true;
+                                    let v = state.ring_mask;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'F', s, v));
                                 }
                                 Action::FindStop => {
                                     state.ring_mask = 0;
-                                    seq = seq.wrapping_add(1);
-                                    state.send_rc = api.send(&proto::cmd_frame(b'F', seq, 0));
-                                    dirty = true;
+                                    tx(api, &mut seq, &mut state.send_rc, |s| proto::cmd_frame(b'F', s, 0));
                                 }
                             }
+                            dirty = true;
                         }
                     }
                 }
@@ -337,7 +392,4 @@ mod device {
             }
         }
     }
-
-    // Allow Obj comparison in main.rs
-    use cmf_wp2_app::lv::Obj;
 }
