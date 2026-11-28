@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.617Z" hostname="pop-os" time="0.011">
+  <properties/>
+  <testcase name="theLanguageIsWrittenInsideTheConfigurationMode()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.002"/>
+  <testcase name="theOlderNoiseCommandCarriesOffCancellingAndHearThrough()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="hearThroughsSwitchOfTheEarlierEarbudsUsesTheLayoutsCodes()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="aButtonWriteCarriesItsThreeSelectorsAndTheAction()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.0"/>
+  <testcase name="spotifyAndSpatialSoundAreOfferedByTheSnapshotsCapabilities()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="theEqualizerIsWrittenAsTheNativeSetterWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="theBatteryPlacesTheCaseByItsAddressAndTheOtherEarbudBesideTheLocalOne()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="theConversationOpensWithTheProductAndTheVersion()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.0"/>
+  <testcase name="noiseControlIsTheAmbienceCommandAndItsLevelsRunStrongestFirst()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="nothingOnTheNeverSendListsGoesOut()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.0"/>
+  <testcase name="anOlderFirmwareTakesTheNearestEarlierSnapshot()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="theButtonsSoundModeLoopAndTheMusicMixAreWrittenWhole()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="aSwitchOfASharedPayloadChangesOnlyItsOwnByte()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.001"/>
+  <testcase name="theProductIdAndTheFirmwarePickTheSnapshotAndTheReadsFollow()" classname="io.github.omegadestroyer.pairfree.protocol.jabra.JabraSessionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

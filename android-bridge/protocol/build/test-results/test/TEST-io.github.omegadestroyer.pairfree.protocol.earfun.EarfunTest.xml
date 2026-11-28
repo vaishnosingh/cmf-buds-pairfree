@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.564Z" hostname="pop-os" time="0.028">
+  <properties/>
+  <testcase name="namesMatchWhole()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="restartAndPowerOff()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="theNoiseModesAKeyCyclesThrough()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="earfunReplies()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="theFramesEarFunsAppSentToAVirtualAirPro4()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.017"/>
+  <testcase name="headphoneButtons()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="noiseOnTheAirPro4()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="neverSent()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="theFixedNoiseLevelsSitUnderManualWithTheirOwnRow()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="noiseOnTheAir2Nc()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="touchOnTheFreePro3()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="earfunEq()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="twoDevicesRestartsTheAirPro4Plus()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="qualcommStart()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="voiceLanguage()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="qualcommEq()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="theExtrasEarFunsAppEnablesPerModel()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="earfunFrames()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="qualcommReplies()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="theTableHoldsTogether()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <testcase name="callGestures()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.0"/>
+  <testcase name="soundQuality()" classname="io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

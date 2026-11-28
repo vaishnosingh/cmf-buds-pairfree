@@ -1,0 +1,23 @@
+# Rust
+target/
+Cargo.lock
+
+# Android
+android-bridge/.gradle/
+android-bridge/build/
+android-bridge/app/build/
+android-bridge/local.properties
+*.class
+*.jar
+*.aar
+*.ap_
+*.dex
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

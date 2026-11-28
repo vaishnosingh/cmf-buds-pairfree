@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.920Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="theCaseInABatteryUpdateIsReadOnlyOnTheA40()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <testcase name="oldP30iFirmwareHasNoGameMode()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.001"/>
+  <testcase name="theP31iFamilyReadsAndWritesItsNoiseControlAsTheOfficialAppDoes()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <testcase name="theMotionPlusSendsNoChecksum()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <testcase name="theP30iFamilyReadsAndWritesItsNoiseControl()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.001"/>
+  <testcase name="everyReplyReachesTheScreens()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.001"/>
+  <testcase name="headphonesHaveOneBattery()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <testcase name="liberty4NcHasNoLdacAndItsOwnGameModeCommand()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <testcase name="liberty4ProReadsAndWritesItsRows()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.001"/>
+  <testcase name="nothingIsSentBeforeTheFirstState()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModelSessionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

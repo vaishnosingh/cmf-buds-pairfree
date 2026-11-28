@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.596Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="mergedOntoTheModelsBands()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="interpolationFollowsTheResultsOnAnyBandsAndStaysInRange()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.0"/>
+  <testcase name="startsLoudEnoughAndStepsOneLevelAtATime()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="thresholds()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="tableMatchesTheData()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="hearingEverythingEndsAtTheQuietest()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="matchesPeatsAudioOnTheC30()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <testcase name="hearingNothingEndsAtTheLoudest()" classname="io.github.omegadestroyer.pairfree.protocol.hearing.HearingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

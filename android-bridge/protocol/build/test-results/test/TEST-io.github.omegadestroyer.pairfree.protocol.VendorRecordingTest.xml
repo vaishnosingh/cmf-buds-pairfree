@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.296Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="unframedTransfersNeedAnIdentifiedChannelAndDoNotExposeContents()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.001"/>
+  <testcase name="findsSoundcorePacketsSplitAcrossRfcommFrames()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.001"/>
+  <testcase name="findsNothingFramesAndLeavesOutTheSerialNumber()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <testcase name="findsGalaxyBudsAndDropsALoneChanceMatch()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.002"/>
+  <testcase name="sonyPairedDeviceListsAreLeftOutOfAReport()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <testcase name="withoutTheConnectionEventThereIsNoAddressToMask()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <testcase name="findsSonyMessagesAndLearnsTheTableSet()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <testcase name="aRecordingStartsWhenTheEarbudsLastConnected()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <testcase name="theReportMasksTheAddressAndSerialAndLeavesOutPrivateMessages()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.001"/>
+  <testcase name="soundcoreAudioCannotBecomeAnotherBrandsRecording()" classname="io.github.omegadestroyer.pairfree.protocol.VendorRecordingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

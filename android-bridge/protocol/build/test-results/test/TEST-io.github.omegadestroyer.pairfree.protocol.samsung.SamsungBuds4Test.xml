@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.681Z" hostname="pop-os" time="0.005">
+  <properties/>
+  <testcase name="readsTheStateAsSamsungsPluginDoes()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.001"/>
+  <testcase name="theTouchAndHoldCycleIsOfferedAndWritten()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.001"/>
+  <testcase name="theH1HasAnAutoPowerOffTimer()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <testcase name="connectingAsksForTheLongVersionAndTheEqCurves()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.001"/>
+  <testcase name="thePluginsOtherSettingsAreOfferedWhereItsListsHaveThem()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <testcase name="theBuds3IsReadAsItsOwnPluginDoes()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <testcase name="theBuds4OffersWhatSamsungsListsGiveIt()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <testcase name="writesAsSamsungsPluginDoes()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.001"/>
+  <testcase name="theEqCurvesComeWithAFlatOneFirst()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <testcase name="aHeadsetHasOneBattery()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungBuds4Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

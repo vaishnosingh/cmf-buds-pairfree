@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.694Z" hostname="pop-os" time="0.011">
+  <properties/>
+  <testcase name="theVersionReply()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.001"/>
+  <testcase name="connectingAsksForTheVersionAndSendsTheManagerInfo()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.0"/>
+  <testcase name="settingsFromTheState()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.001"/>
+  <testcase name="theTouchAndHoldCycle()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.0"/>
+  <testcase name="everyShownControlWrites()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.008"/>
+  <testcase name="eachChangeSendsGalaxyBudsClientsMessage()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.001"/>
+  <testcase name="framesNeverCarryAForbiddenMessage()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.0"/>
+  <testcase name="acknowledgementsAndUpdatesFollowTheEarbuds()" classname="io.github.omegadestroyer.pairfree.protocol.samsung.SamsungSessionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

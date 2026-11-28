@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:10.097Z" hostname="pop-os" time="0.005">
+  <properties/>
+  <testcase name="unknownBatteryIsKeptAsUnknown()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.0"/>
+  <testcase name="repliesFillTheState()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.0"/>
+  <testcase name="expectShowsASetBeforeTheReply()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.001"/>
+  <testcase name="unaskedRepliesUpdateTheState()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.0"/>
+  <testcase name="otherFramesAreIgnored()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.001"/>
+  <testcase name="theReplyReplacesTheExpectedValue()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.0"/>
+  <testcase name="onlyCommandsThatAnsweredAreSupported()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.001"/>
+  <testcase name="expectLeavesUnansweredAndActionCommandsAlone()" classname="io.github.omegadestroyer.pairfree.protocol.EarbudStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

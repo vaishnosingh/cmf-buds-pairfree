@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.773Z" hostname="pop-os" time="0.008">
+  <properties/>
+  <testcase name="theEqualiserReadsBandsThenWritesACurve()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.002"/>
+  <testcase name="theSessionAgreesAKeyThenReadsWhatTheModelHas()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.001"/>
+  <testcase name="aFrameCarriesItsLengthAndCrc()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.0"/>
+  <testcase name="writesGoOutAsTheAppsCommands()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.001"/>
+  <testcase name="gainsRoundTripOverTheWireRange()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.0"/>
+  <testcase name="theSerialNumberIsNeverRead()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.001"/>
+  <testcase name="theCurveWriteHasTheAppsLayout()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.0"/>
+  <testcase name="theHelloNamesTheBuffer()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.0"/>
+  <testcase name="repliesFillTheScreens()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.001"/>
+  <testcase name="theButtonsAreReadAndWrittenWhole()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.001"/>
+  <testcase name="theKeyComesFromTheTwoBuffers()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyBesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

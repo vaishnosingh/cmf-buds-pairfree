@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.736Z" hostname="pop-os" time="0.003">
+  <properties/>
+  <testcase name="theOpeningRegistersThenReadsOnlyWhatTheModelHas()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.001"/>
+  <testcase name="rowsShowOnceTheirReadAnsweredAndWriteTheAppsBytes()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <testcase name="theNoiseModeIsWrittenAsTheAppWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.001"/>
+  <testcase name="framesAreTheAppsBytes()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <testcase name="onlyTheTableGoesOut()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <testcase name="batteryAndNoiseControlFollowTheReplies()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <testcase name="anErrorAnswersTheQuestionWithoutAValue()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.001"/>
+  <testcase name="theParserCutsJoinsAndSkipsWhatItShould()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <testcase name="theTablesAreTheAppsAndNamesFindTheirModels()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

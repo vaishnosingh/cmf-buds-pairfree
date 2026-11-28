@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusHearingTestTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.564Z" hostname="pop-os" time="0.003">
+  <properties/>
+  <testcase name="theToneIsThreeOneAndThePointsThreeBytes()" classname="io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusHearingTestTest" time="0.002"/>
+  <testcase name="onlyModelsWithTheEnhancementSwitchOfferIt()" classname="io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusHearingTestTest" time="0.0"/>
+  <testcase name="saveSendsTheTwelvePointsTheIdAndTheNameThenTurnsTheEnhancementOn()" classname="io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusHearingTestTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

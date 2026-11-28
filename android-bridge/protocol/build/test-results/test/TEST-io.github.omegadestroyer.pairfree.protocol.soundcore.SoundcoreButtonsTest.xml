@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.847Z" hostname="pop-os" time="0.014">
+  <properties/>
+  <testcase name="everyReplyInOpenScq30sTestsReadsItsTouchControls()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.002"/>
+  <testcase name="theLibertyAir2SwitchesEachTouchOnItsOwn()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.0"/>
+  <testcase name="specsMatchTheData()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.002"/>
+  <testcase name="turningOneSideOffTurnsTheOtherOffWhereOpenScq30Does()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.0"/>
+  <testcase name="theSessionFollowsTheTwsStatus()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.001"/>
+  <testcase name="rebuildsTheA40sRecordedWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.001"/>
+  <testcase name="noiseCycleAndReset()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.0"/>
+  <testcase name="withOneEarbudInTheHighBitsApply()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.0"/>
+  <testcase name="rebuildsOpenScq30sTests()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtonsTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

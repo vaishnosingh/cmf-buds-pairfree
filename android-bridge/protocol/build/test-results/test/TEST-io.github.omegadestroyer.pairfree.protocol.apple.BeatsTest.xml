@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.516Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="splitsFramesThatArriveTogetherOrInPieces()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <testcase name="aFrameRoundTripsAndCountsItsWholeLength()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <testcase name="opcodesAreInTheOpcodeTable()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.001"/>
+  <testcase name="readsOnlyWhatTheModelListsAndShowsTheOtherSettings()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <testcase name="namesOfBeatsThatSpeakB2p()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <testcase name="theCrcIsCksumsCheckValue()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.001"/>
+  <testcase name="theSessionShowsWhatTheBeatsAnswered()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <testcase name="aStrayStartByteDoesNotHoldBackTheFramesAfterIt()" classname="io.github.omegadestroyer.pairfree.protocol.apple.BeatsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

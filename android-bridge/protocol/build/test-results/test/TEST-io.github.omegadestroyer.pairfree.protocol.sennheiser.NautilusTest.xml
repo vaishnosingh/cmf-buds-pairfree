@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.710Z" hostname="pop-os" time="0.005">
+  <properties/>
+  <testcase name="theAmbientSwitchDisablesTheChoiceWhileTheHeadphonesAreOff()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.001"/>
+  <testcase name="theMomentum3ShowsItsNoiseCancellingAmbientAndSmartPause()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.001"/>
+  <testcase name="theMomentum3EqualizerIsThreeBiquadGroupsAndTwoKnobs()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.001"/>
+  <testcase name="onlyTheProductsOwnTableGoesOut()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.0"/>
+  <testcase name="aPacketIsTheAppsPrefixLengthCrcAndHeader()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.0"/>
+  <testcase name="thePxcsHaveTheAdaptiveStrengthTheDirectorSettingsAndTheLanguage()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.0"/>
+  <testcase name="thePxcsHaveABatteryOfFiveStepsAndTheirOwnNoiseStates()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.001"/>
+  <testcase name="theSerialPortWrapsAPacketAndEscapesTheTwoSpecialBytes()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.979Z" hostname="pop-os" time="0.018">
+  <properties/>
+  <testcase name="threeRefusalsStopTheTransfer()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" time="0.004"/>
+  <testcase name="aSegmentTheEarbudsRefuseIsSentAgainFromTheLastVerifiedOffset()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" time="0.005"/>
+  <testcase name="aLargeFileGoesInSegmentsOfThirtyTwoKilobytes()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" time="0.005"/>
+  <testcase name="anEarlierTransferResumesWhereTheEarbudsHoldIt()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" time="0.002"/>
+  <testcase name="aSmallFileGoesThroughEveryStep()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

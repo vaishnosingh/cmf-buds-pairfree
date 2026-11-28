@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.866Z" hostname="pop-os" time="0.015">
+  <properties/>
+  <testcase name="checkedMeansARecordingOrAnOpenScq30Test()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.0"/>
+  <testcase name="rebuildsOpenScq30sPacketTests()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.002"/>
+  <testcase name="readsTheEqBackFromTheState()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.001"/>
+  <testcase name="specsMatchTheData()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.0"/>
+  <testcase name="rebuildsOpenScq30sEqTests()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.003"/>
+  <testcase name="theScreenWorksInWholeDb()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.001"/>
+  <testcase name="presetsAndCustomCurvesAsTheSoundcoreAppSendsThem()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.0"/>
+  <testcase name="rebuildsTheA40sRecordedWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqualizerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

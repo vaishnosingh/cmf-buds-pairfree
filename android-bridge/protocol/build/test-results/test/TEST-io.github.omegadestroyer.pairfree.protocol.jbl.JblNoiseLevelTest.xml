@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.836Z" hostname="pop-os" time="0.002">
+  <properties/>
+  <testcase name="airohaLevelsAreRead0901AndWrittenWith0E061E()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.0"/>
+  <testcase name="harmanLevelsComeFromCommand91AndAreWrittenInTheirMode()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.001"/>
+  <testcase name="airohaAutoCompensationIsTheFullAdaptiveAncMode()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.0"/>
+  <testcase name="protocol4WritesTheModesFeatureWithTheStep()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.001"/>
+  <testcase name="airohaAdaptiveNoiseCancellingIsTheEnvironmentDetectionStatus()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.0"/>
+  <testcase name="theModelsWhoseCardHasTheSlidersHaveThem()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblNoiseLevelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

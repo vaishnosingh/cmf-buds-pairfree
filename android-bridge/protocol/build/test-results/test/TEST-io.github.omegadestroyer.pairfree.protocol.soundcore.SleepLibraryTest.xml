@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.011Z" hostname="pop-os" time="0.009">
+  <properties/>
+  <testcase name="theLibraryKnowsWhatEachSlotWasGiven()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.001"/>
+  <testcase name="removingASoundForgetsItsSlotsOnly()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.001"/>
+  <testcase name="theHashIsSha256()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.003"/>
+  <testcase name="aSoundIsStoredOnceAndKeepsItsFirstMediaId()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.0"/>
+  <testcase name="itSurvivesBeingWrittenAndReadAndSkipsBrokenLines()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.001"/>
+  <testcase name="aSoundIsKnownByItsAudioNotItsMediaId()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SleepLibraryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

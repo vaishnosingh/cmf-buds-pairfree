@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.840Z" hostname="pop-os" time="0.005">
+  <properties/>
+  <testcase name="protocol4SendsTheFeatures()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="theCurveGoesAsCategory201WithTwentyFourBands()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.001"/>
+  <testcase name="theAirohaCurveIsTwentyFourBandsOfThirteenBytesAndTheRightGain()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="theHarmanModelsSendA1()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.001"/>
+  <testcase name="theClubOneSendsPersonifisCategoryThroughThe41Transfer()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="theTonesComeInTheAppsOrderLeftEarFirst()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.001"/>
+  <testcase name="theOpenFitModelsLeaveOutTheLowestTone()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="theEndOfTheTestGivesTheCurveTheLibraryWorksOut()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="anExtraToneFollowsAResultMoreThanTwentyDecibelsAway()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.001"/>
+  <testcase name="theAirohaModelsSendRaceFrames()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="modelsHaveTheTestWhereTheirEqCanTakeIt()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.001"/>
+  <testcase name="protocol4WritesTheCurveWithoutKeepingIt()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <testcase name="theSwitchIsReadFromTheReplyAndWrittenAsId1()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifiRunTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

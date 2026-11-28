@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.724Z" hostname="pop-os" time="0.005">
+  <properties/>
+  <testcase name="theMomentumSportHasTapSensitivityAndTheOpenEarTipIsTheCxSports()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.001"/>
+  <testcase name="aFunctionThatNeedsNewerFirmwareWaitsForIt()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.0"/>
+  <testcase name="theEarbudsWithTransparentHearingTakeTheThreeLevelsTheAppWrites()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.0"/>
+  <testcase name="theHeadbandsWithFixedGesturesOfferNoTouchRows()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.001"/>
+  <testcase name="theMomentum4HasTheSliderTheSidetoneAndTheTimer()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.0"/>
+  <testcase name="theTouchFunctionsAreTheOnesTheProductsScreenOffers()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.0"/>
+  <testcase name="theReadOnlyFactsAreShownInTheAppsWords()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserFeaturesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

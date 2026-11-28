@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.715Z" hostname="pop-os" time="0.009">
+  <properties/>
+  <testcase name="theOlderFirmwareKeepsTheThreeKnobs()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.002"/>
+  <testcase name="theShelfSetIsWhatTheAppCalculates()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <testcase name="theThreeKnobsAreWhatTheAppCalculates()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.0"/>
+  <testcase name="theAudioModeIsTurnedToTheUserEqualizerWithACurve()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <testcase name="theShelfSetReadsBackAsTheGainsThatMadeIt()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <testcase name="aModelWithoutAnEqualizerAsksForNone()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <testcase name="theNewestEqualizerIsReadBandByBandAndWrittenAsTenths()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <testcase name="theFiveBandShelfEqualizerIsReadAndWrittenInTheAppsOwnNumbers()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

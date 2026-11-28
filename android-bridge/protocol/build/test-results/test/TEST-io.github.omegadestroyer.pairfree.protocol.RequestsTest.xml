@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.RequestsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.257Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="onConnectCapturesEverySafeRead()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <testcase name="readBack()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <testcase name="factoryResetHasItsOwnNamedRequest()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <testcase name="framesMatchTheVectors()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <testcase name="onConnectMatchesTheProbe()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.002"/>
+  <testcase name="resetAndRebootAreRefused()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.001"/>
+  <testcase name="onConnectOnlyReads()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <testcase name="onConnectLeavesOutDoNotProbeCommands()" classname="io.github.omegadestroyer.pairfree.protocol.RequestsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

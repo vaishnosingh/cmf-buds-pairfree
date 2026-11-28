@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.756Z" hostname="pop-os" time="0.006">
+  <properties/>
+  <testcase name="theGameAndChatMixAndTheMicrophoneVolumeAreSettings0BAnd0C()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.001"/>
+  <testcase name="personalSoundIsTheDeviceCommands0100And0101()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.0"/>
+  <testcase name="thxIsRaceId01F4WithSubCommands()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.0"/>
+  <testcase name="theCrusherIntensityIs2CD0And2CD1()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.0"/>
+  <testcase name="sidetoneIsSetting7AndItsLevelSetting6()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.0"/>
+  <testcase name="theLedCustomizerReadsAttributesAndWritesModeBrightnessAndColour()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.0"/>
+  <testcase name="theTouchControlsReadKeyF514AndWriteScenarioTwoBackwards()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.001"/>
+  <testcase name="theProductsThatHaveThem()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.001"/>
+  <testcase name="adaptiveNoiseCancellingIsModule1FAndTheAncCommand0022()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaExtrasTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

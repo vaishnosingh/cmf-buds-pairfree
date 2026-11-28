@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.540Z" hostname="pop-os" time="0.017">
+  <properties/>
+  <testcase name="theModelAndFirmwareComeFromTheReplies()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="sharedSwitchesAndTheCodec()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theParserSplitsJoinsAndChecks()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="soundSettings()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theFramesNothingXSentToAVirtualEar2()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theSessionReadsWhatNothingXReads()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="theCustomEqAsNothingXWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="batteries()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="theModelTable()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="timedPowerOffCallTransparencyAndTheAdvancedEqualizerSwitch()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="diracOpteoPresets()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="caseDial()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="touchControls()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theCustomEqTakesHalfSteps()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="framesAreBuiltByteForByte()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="everyShownControlWrites()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="modelsWithoutTransparencyOrNoiseCancelling()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theCrcIsModbus()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="whatTheEarbudsDoNotHaveStaysHidden()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="theEarOneTakesNoCrc()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="theNoiseReportAsTheB184SentIt()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="twoDevicesAndPersonalisedNoiseCancelling()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <testcase name="theHeadphonesButtonsRollerAndSlider()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.0"/>
+  <testcase name="fitTestOnTheModelsThatHaveItAndNoOther()" classname="io.github.omegadestroyer.pairfree.protocol.nothing.NothingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

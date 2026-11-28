@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.828Z" hostname="pop-os" time="0.006">
+  <properties/>
+  <testcase name="theEarbudsScanForAuracastBroadcastsAndListenToOne()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.002"/>
+  <testcase name="theCasePagesAreSwitchedByTheirIds()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="theCaseLanguageAndQuickWakeUpOfTheLiveBeam3()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.001"/>
+  <testcase name="theReadsAreRequestedOnConnectingAndTheClockIsSentOnce()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="theShortPsapReplyHoldsTheOnByteAndTheBalance()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="modelsHaveWhatTheirDashboardAndControlClassBothHave()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.001"/>
+  <testcase name="noneOfItsCommandsIsOnTheNeverSentList()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="psapReadsItsThreeValuesAndWritesThemTogether()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="theEarTipsAreReadAndWritten()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.001"/>
+  <testcase name="theCaseScreenIsReadAndWrittenByIds()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="theSealCheckAsksForStatusTypeFortyTwo()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.0"/>
+  <testcase name="theNoiseCheckAndTheEarCanalTestAreStartedAndAnswered()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKitTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

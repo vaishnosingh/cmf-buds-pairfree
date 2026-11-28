@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.303Z" hostname="pop-os" time="0.202">
+  <properties/>
+  <testcase name="coefficientsMatchTheLibrary()" classname="io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqTest" time="0.101"/>
+  <testcase name="sortsLikeAndroid()" classname="io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqTest" time="0.001"/>
+  <testcase name="peakMatchesTheLibrary()" classname="io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqTest" time="0.098"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

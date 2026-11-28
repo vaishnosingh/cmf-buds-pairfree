@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.632Z" hostname="pop-os" time="0.115">
+  <properties/>
+  <testcase name="protocol4CurveMatchesTheLibrary()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.052"/>
+  <testcase name="outsideAWriteTheBanStands()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.004"/>
+  <testcase name="ab155xPicksPresetsByGroup()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.006"/>
+  <testcase name="protocol4SendsTheCurveInParts()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.016"/>
+  <testcase name="customCurveOnEarbuds()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.019"/>
+  <testcase name="headphonesNeedNoRelay()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEqTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

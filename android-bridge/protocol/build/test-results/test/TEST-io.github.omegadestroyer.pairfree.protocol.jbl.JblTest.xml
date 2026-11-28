@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" tests="31" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.060Z" hostname="pop-os" time="0.028">
+  <properties/>
+  <testcase name="theTuneFlex3sOtherSettingsAreProtocol4Features()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theBaseProtocol4NoiseWriteUsesTheModeFeatureAlone()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theTablesMatchTheData()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theNoiseReplyNamesTheModeThatIsOn()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="aProtocol4AnswerFillsTheScreens()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theTune720btStatusAndBatteryReadAsFajkPesRecordedThem()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="advertsAreMatchedByProductIdAndCrc()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="featureRepliesGiveTheFirmwareAndModel()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="protocol4AutoOffAndAutoPlayAreReadAndWritten()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="thePowerSavingPageGivesAutoPowerOff()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="namesFindTheModel()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="theProductIdPicksBetweenModelsThatShareAName()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="findMyBudsStartsBothEarbudsAndMutesEach()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="noiseModesGoOutAsJblTraySawThem()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="requestsAreBuiltByteForByte()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="autoOffIsWrittenTheWayEachModelWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theOldNoiseCommandsAreUsedOnTheLive460nc()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="securityModesAreRecordedForTheConnection()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="modelsWithoutNoiseCancellingGetSwitchesForTheirModes()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="theBesModelsSendSmartAudioAndVideoOverTheirOwnCommands()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theParserSplitsByLengthAndSkipsNoise()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="adaptiveNoiseCancellingSharesTheNoiseCommand()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="touchSetsAreReadAndWrittenAsJblsGesturePageDoes()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="protocol4FramesAreBuiltAsJblsAppBuildsThem()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="protocol4RepliesInSeveralPacketsAreJoined()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="earbudsShowBothSidesAndTheCase()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="lowVolumeEqGoesEachFamilysWay()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theTuneFlex2sOtherSettingsGoOverHarmansCommands()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="protocol4ModelsWithoutNoiseControlReadOnlyTheBasics()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <testcase name="protocol4AdvertsAreReadByTheirFlags()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.001"/>
+  <testcase name="theDeviceReportBlanksTheNameAndAddress()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

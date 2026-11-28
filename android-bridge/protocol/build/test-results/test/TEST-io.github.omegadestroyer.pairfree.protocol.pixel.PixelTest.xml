@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.581Z" hostname="pop-os" time="0.014">
+  <properties/>
+  <testcase name="noiseControlIsSharedAndAdaptiveIsItsOwnRow()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.003"/>
+  <testcase name="aProWithoutAdaptiveGetsNoAdaptiveRow()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="maestroOpensByProbingTheChannels()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theBatteryStreams()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="hdlcFramesAreBuiltAndReadByteForByte()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="framesSplitAcrossReadsAreJoined()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="balanceRunsFromLeftToRight()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="theSealTestRunsOnEachEarbudsOwnChannelAndGivesGoogleVerdicts()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="whatIsNeverSentIsRefused()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theFirmwareAndModelComeFromTheEarbuds()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="theOlderModelsUseThePlainFrames()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="pressAndHoldIsSetOneEarbudAtATime()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="thePresetsAreGooglesSix()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theTwentyTwentyModelsAttentionAlerts()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="findHubOnEveryModel()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="aSettingTheEarbudsRefuseStaysHidden()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="aDamagedFrameIsDropped()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theIdsAreTheOnesAProTwoReceived()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="everyModelHasAUniqueDeviceType()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="pressAndHoldKeepsTwoModesAtLeast()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theASeriesBassLevel()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="aNoisyRoomGivesNoVerdictAndTheProHasTheLowerNoiseLimit()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <testcase name="theCrcIsPigweeds()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.001"/>
+  <testcase name="theEqIsReadAndWrittenAsFiveFloats()" classname="io.github.omegadestroyer.pairfree.protocol.pixel.PixelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

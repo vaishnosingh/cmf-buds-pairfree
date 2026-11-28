@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.505Z" hostname="pop-os" time="0.008">
+  <properties/>
+  <testcase name="theTablesMatchTheData()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="callControlIsWrittenInTheLayoutTheAirPodsReported()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="aDisconnectedBatteryIsUnknownAndOneBatteryIsHeadphones()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="theCustomEqOnNewerFirmware()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="reportedSettingsBecomeRows()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="theListeningModeGoesToTheSharedNoiseControl()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="librePodsOtherControlsBecomeRows()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="whatIsNeverSentIsRefused()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="theBatteryNamesEachSide()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="controlCommandsAreBuiltByteForByte()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="theInformationPacketNamesTheModelAndAdaptiveFollows()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.001"/>
+  <testcase name="offTurnsAllowOffOnFirstWhereTheAirPodsDoNotReportItOrHaveItOff()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <testcase name="theOpeningFramesAreLibrePodsOwn()" classname="io.github.omegadestroyer.pairfree.protocol.apple.AppleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

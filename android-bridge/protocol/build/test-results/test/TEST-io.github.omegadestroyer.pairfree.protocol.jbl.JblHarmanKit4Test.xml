@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.823Z" hostname="pop-os" time="0.002">
+  <properties/>
+  <testcase name="theNoiseAndSealChecksWriteZeroAndReadBits()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.0"/>
+  <testcase name="psapIsReadAndWrittenAsFeatures()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.001"/>
+  <testcase name="theCaseScreenAndPages()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.0"/>
+  <testcase name="theFeaturesAreReadOnConnectingAndTheClockIsSent()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.001"/>
+  <testcase name="theEarTipsAreTheStatusBit()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.0"/>
+  <testcase name="modelsHaveTheCardsOfTheirDashboard()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblHarmanKit4Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

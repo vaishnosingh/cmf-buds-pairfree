@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.597Z" hostname="pop-os" time="0.006">
+  <properties/>
+  <testcase name="theEqOfAnOlderJieLiModelIsJieLisSystemInformation()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.001"/>
+  <testcase name="framesAsJieLisSdkPacksThem()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="aHoldTheEarbudsReportIsOfferedEvenWhenThePanelDoesNotListIt()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.001"/>
+  <testcase name="whatIsNeverSent()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="anOlderJieLiModel()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.001"/>
+  <testcase name="noiseControlInTheCustomCommand()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="theButtonsOfANewerJieLiModelAreItsKeyItem()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="theNoiseStrengthOfThePanelsThatListIt()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="theButtonsAndTheNoiseModeOfAnOlderPanel()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.001"/>
+  <testcase name="theEarbudsOwnCommandsAreAnswered()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <testcase name="aNewerModelReportsBatteryAndFirmwareAsQcyItems()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyJieliTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

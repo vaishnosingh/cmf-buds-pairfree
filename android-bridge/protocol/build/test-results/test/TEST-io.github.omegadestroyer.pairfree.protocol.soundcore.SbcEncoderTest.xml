@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SbcEncoderTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.997Z" hostname="pop-os" time="0.012">
+  <properties/>
+  <testcase name="matchesFfmpegAt32kHz128k()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SbcEncoderTest" time="0.004"/>
+  <testcase name="matchesFfmpegAt32kHz72k()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SbcEncoderTest" time="0.002"/>
+  <testcase name="matchesFfmpegAt16kHz72k()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SbcEncoderTest" time="0.002"/>
+  <testcase name="matchesFfmpegAt16kHz128k()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SbcEncoderTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

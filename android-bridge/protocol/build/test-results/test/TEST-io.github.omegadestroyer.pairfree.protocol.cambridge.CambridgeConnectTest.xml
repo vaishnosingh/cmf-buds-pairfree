@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.546Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="theEqIsQualcommsUserSetAndGoesOutWholeWithTheBandsTheEarbudsReport()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.002"/>
+  <testcase name="writesAreExactAndOnlyOfferedRowsGo()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.0"/>
+  <testcase name="touchActionsAreQualcommsGestureConfigurationAssignedAsTheAppDoes()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.0"/>
+  <testcase name="rowsShowOnceTheirReadAnsweredAndLaterReadsWaitForTheApiLevel()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.001"/>
+  <testcase name="balanceAndModelConfigFollowTheApp()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.0"/>
+  <testcase name="nothingOutsideTheAllowlistGoesOut()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.0"/>
+  <testcase name="pairedDevicesListOneFramePerDeviceAndNeverReachTheReport()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.001"/>
+  <testcase name="gesturesFollowTheSupportedMaskAndNeverReachTheResetsOrPower()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.001"/>
+  <testcase name="framesFollowTheAppsCommandWord()" classname="io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

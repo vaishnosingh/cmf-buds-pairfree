@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.262Z" hostname="pop-os" time="0.025">
+  <properties/>
+  <testcase name="splitAudioHeaderDoesNotExposeANameEvenOnAnAlreadyKnownCommand()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.006"/>
+  <testcase name="nativeContainerMetadataExcludesNameIdentifierAndAudio()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.001"/>
+  <testcase name="corruptHeadersAreNotRecognizedAndIncompletePayloadsAreExplicit()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.0"/>
+  <testcase name="headerCanSpanPacketsButNotConnectionsOrPrivateMessages()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.001"/>
+  <testcase name="longUploadsStaySmallEnoughForAReportAndKeepAllCounts()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.015"/>
+  <testcase name="knownSleepControlsAreBoundedAndSleepHistoryIsWithheld()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.001"/>
+  <testcase name="unknownPreviewsStayShortAndDifferentChunksDoNotCollapse()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.0"/>
+  <testcase name="prefixesStillMaskPartialAddressesAndSerialText()" classname="io.github.omegadestroyer.pairfree.protocol.SoundcoreRecordingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

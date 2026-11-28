@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.869Z" hostname="pop-os" time="0.01">
+  <properties/>
+  <testcase name="batteriesFirmwareAndNoise()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.001"/>
+  <testcase name="olderChips()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.001"/>
+  <testcase name="neverSent()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.001"/>
+  <testcase name="theAirohaModelsAreKnown()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <testcase name="parserSplitsAndJoins()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <testcase name="otherSettings()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.001"/>
+  <testcase name="theChipDecidesTheReadsThatFollow()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <testcase name="startReadsAsJblsAppDoes()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <testcase name="noiseWaitsForTheChip()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <testcase name="theProductIdNamesTheModel()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblRaceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

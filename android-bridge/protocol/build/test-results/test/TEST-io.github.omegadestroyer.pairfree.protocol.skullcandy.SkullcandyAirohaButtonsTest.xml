@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.749Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="aReadGivesAirohasActionsAndTheDefaultForTheRest()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.0"/>
+  <testcase name="theSlyrVoicePromptsAreSkullcandysCommand2C81()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.004"/>
+  <testcase name="theOlderChipsHaveNoSpotifyOrPhoto()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.0"/>
+  <testcase name="theVendorKeyMapIsReadAndOnlyTheChangedPressRewritten()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.001"/>
+  <testcase name="theAb158xEncoderWritesAirohasEvents()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.0"/>
+  <testcase name="twelveProductsHaveButtonsOnTheRightRoute()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.001"/>
+  <testcase name="theAb1562EncoderCarriesTheEventsStateMask()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.0"/>
+  <testcase name="theEarbudsOptionsFollowTheManifest()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaButtonsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:21.073Z" hostname="pop-os" time="0.003">
+  <properties/>
+  <testcase name="rebuildsTheRecordedTouchWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <testcase name="theSleepTimerIsABrandRow()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <testcase name="rebuildsTheRecordedEqWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <testcase name="readsTheRecordedState()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.001"/>
+  <testcase name="theQ20iWritesTheSixByteSoundModesTheAppWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <testcase name="theSleepA30HasNoiseCancellingAndListeningModeRows()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <testcase name="rebuildsTheQ20isRecordedEqWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.001"/>
+  <testcase name="theReportShowsTheFirmwareBesideTheSerial()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSleepA20Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

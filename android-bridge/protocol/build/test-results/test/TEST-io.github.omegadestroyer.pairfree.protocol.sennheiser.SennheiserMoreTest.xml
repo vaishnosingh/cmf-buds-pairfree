@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.729Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="pairedDevicesCanBeConnectedAndDisconnectedExceptThePhoneItself()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.001"/>
+  <testcase name="theMomentumSportsSensorsAreSwitchedOnAndReadAsTheAppReadsThem()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.001"/>
+  <testcase name="overBluetoothLeAPacketHasNoFrame()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.0"/>
+  <testcase name="podcastModeIsTheSpeechAudioMode()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.0"/>
+  <testcase name="personalisedSoundFollowsTheFirmwaresGeneration()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.001"/>
+  <testcase name="auracastScansAddsAndRemovesAsTheAppDoes()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.002"/>
+  <testcase name="findDeviceRingsOneEarbudAndStopsBoth()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.0"/>
+  <testcase name="theMomentumSportsTouchAreaAndTheRestartTheAppOffers()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.0"/>
+  <testcase name="theFitTestAsksThePreconditionThenChecksAndShowsTheAppsThreeQualities()" classname="io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserMoreTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.802Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="theModesAreWrittenAsTheSdkWritesThem()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.001"/>
+  <testcase name="voiceControlIsSwitchedAndItsLanguageRead()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.0"/>
+  <testcase name="theBatteriesAndTheModeComeFromTheEarbuds()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.0"/>
+  <testcase name="theOtherHeadsKeepTheirOwnBehaviour()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.0"/>
+  <testcase name="theRailHasTransparencyOnly()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.0"/>
+  <testcase name="everyOpeningReadIsOneItMaySend()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.001"/>
+  <testcase name="theKeyMapIsReadPerEarbudAndWrittenAsTheAppWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.0"/>
+  <testcase name="theRailsRunOnAirohasServiceAndTheirRaceTalkIsTheMainOne()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRailTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.520Z" hostname="pop-os" time="0.026">
+  <properties/>
+  <testcase name="standbyTimerAndSpatialAudio()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="readsTheUltra2AsCaptured()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.002"/>
+  <testcase name="ultra2LiveAudioChangesPreserveTheOtherSettings()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="theListOfPairedDevicesIsReadNamedAndManaged()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="theQuietComfortEarbudsListOnlyBmapsOwnService()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="anEqBandWithItsRangeTheWrongWayRoundDoesNotBreakTheRows()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="onHeadDetectionLeAudioVolumeControlAndTheTeamsButton()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theOtherSwitchesOfBosesAppAreRowsOnceTheirReadAnswers()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theParserSplitsByLength()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theQc35sNoiseCancellingIsAChoice()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="ultra2TouchControlsShowTheEnabledStateIndependentlyOfShortcut()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="theStartModeTheRememberedModeAndTheAudioDelay()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="earbudsReportEachSide()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="ultra2ShowsCancellationStrengthAndWritesTheOppositeWireStep()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theHeadphoneVolumeAndTheFindChirp()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="everyShownControlWrites()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.006"/>
+  <testcase name="modesFromTheirConfigurations()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.002"/>
+  <testcase name="startsWithTheReadsBosectlSends()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="modelsByProductIdAndDevicesByServiceOrName()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theFitTestIsBosesFitQualityOnTheEarbudsThatHaveIt()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="theButtonAsBosesAppReadsItsMasks()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="writesAreSetGets()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="theGeneratedTableMatchesTheData()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.001"/>
+  <testcase name="aRefusedWriteIsReadAgain()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.0"/>
+  <testcase name="requestsAreBuiltAsBosectlSendsThem()" classname="io.github.omegadestroyer.pairfree.protocol.bose.BoseTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

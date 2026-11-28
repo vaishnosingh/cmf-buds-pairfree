@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.557Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="parserSplitsByLength()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="anEqAnswerCountsAsAChange()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.001"/>
+  <testcase name="eqBandsThatDiffer()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="framesAsTheAppWritesThem()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="modelsByName()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="whatIsNeverSent()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="theNanosLight()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="noiseControlOnTheAero()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.001"/>
+  <testcase name="earReturnAndFind()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="touchForBothAndTheOtherSwitches()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="tablesMatchTheData()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.001"/>
+  <testcase name="theSoundModeAndTheQ50sVoiceEnhancement()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="theFramesTheAppSentToAVirtualAero()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="batteryAndFirmware()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.001"/>
+  <testcase name="parserTakesAnySecondHeadByte()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="theLifeModelsAndTheirTouchControls()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.001"/>
+  <testcase name="theEqAsTheAppWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <testcase name="touchPerEarbud()" classname="io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

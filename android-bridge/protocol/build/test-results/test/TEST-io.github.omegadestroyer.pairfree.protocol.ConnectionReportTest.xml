@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:09.420Z" hostname="pop-os" time="0.014">
+  <properties/>
+  <testcase name="addressesKeepOnlyTheMakersHalf()" classname="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" time="0.003"/>
+  <testcase name="anExceptionReadsWithItsCauses()" classname="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" time="0.007"/>
+  <testcase name="theReportSaysWhatWasTriedWithoutTheAddress()" classname="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" time="0.002"/>
+  <testcase name="aRenamedClassLeavesOnlyItsMessage()" classname="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" time="0.001"/>
+  <testcase name="theOwnersNameIsMaskedAndTheModelKept()" classname="io.github.omegadestroyer.pairfree.protocol.ConnectionReportTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

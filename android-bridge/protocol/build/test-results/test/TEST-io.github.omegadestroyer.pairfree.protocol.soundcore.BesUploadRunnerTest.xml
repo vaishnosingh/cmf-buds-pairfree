@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.838Z" hostname="pop-os" time="0.14">
+  <properties/>
+  <testcase name="theEarbudsRefusingTheSlotEndsItAtOnce()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.004"/>
+  <testcase name="aLostLinkStopsItWithAReason()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.013"/>
+  <testcase name="anEarbudThatFallsSilentStopsTheTransferWithAReason()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.004"/>
+  <testcase name="aFileGoesThroughALineThatCutsAndJoinsTheAnswers()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.086"/>
+  <testcase name="anEarbudThatMissesATurnIsWaitedForAgain()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.02"/>
+  <testcase name="refusedSegmentsOverAHostileLineStillEndRight()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.006"/>
+  <testcase name="cancellingStopsTheTransferAndTellsTheStateMachine()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.003"/>
+  <testcase name="theChunksAreSpacedByTwentyMilliseconds()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.BesUploadRunnerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

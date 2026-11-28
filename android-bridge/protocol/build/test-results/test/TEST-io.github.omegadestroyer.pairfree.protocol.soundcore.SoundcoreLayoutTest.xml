@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.894Z" hostname="pop-os" time="0.026">
+  <properties/>
+  <testcase name="readsTheQ21iNcReplyAsTheVendorParserDoes()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.001"/>
+  <testcase name="gameModeNeedsTheFirmwareThatHasIt()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.001"/>
+  <testcase name="theSpace2ProRebuildsItsNoiseModeWrite()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.0"/>
+  <testcase name="layoutsMatchDevicesJson()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.002"/>
+  <testcase name="batteryScales()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.0"/>
+  <testcase name="readsEveryReplyInOpenScq30sTests()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.003"/>
+  <testcase name="everyModelsEqualizerWrites()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.01"/>
+  <testcase name="theGenericReaderReadsTheA40AsItsOwnReaderDoes()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.001"/>
+  <testcase name="readsAndWritesTheLibertyBuds2sRecords()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.001"/>
+  <testcase name="aReplyWhoseLeftEarbudIsAwayTakesTheRightFirmware()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.0"/>
+  <testcase name="theNormalisedEqualizerWritesTheAppsBytes()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.001"/>
+  <testcase name="theLifeNcAsksWithItsOwnRequestAndReadsItsRows()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.0"/>
+  <testcase name="readsUsersReports()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

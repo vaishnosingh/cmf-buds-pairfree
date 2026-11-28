@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.CommandTableTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:09.396Z" hostname="pop-os" time="0.023">
+  <properties/>
+  <testcase name="getsAreNotReplies()" classname="io.github.omegadestroyer.pairfree.protocol.CommandTableTest" time="0.003"/>
+  <testcase name="numbersAreUnique()" classname="io.github.omegadestroyer.pairfree.protocol.CommandTableTest" time="0.001"/>
+  <testcase name="generatedTableMatchesJson()" classname="io.github.omegadestroyer.pairfree.protocol.CommandTableTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

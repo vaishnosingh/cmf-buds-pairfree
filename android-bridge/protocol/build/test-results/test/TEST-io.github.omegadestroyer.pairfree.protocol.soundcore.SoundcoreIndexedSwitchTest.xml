@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.889Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="otherModelsAreUntouched()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.001"/>
+  <testcase name="theVoiceWake()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <testcase name="theAeroClip2PairAndSpace2Pro()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.001"/>
+  <testcase name="theSleepEarbudsLanguage()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <testcase name="theSpace2ProButtons()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <testcase name="voicePromptsAndTheBatteryNotice()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.001"/>
+  <testcase name="theLibertyBuds2WritesItsSwitchesByBit()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <testcase name="theLiberty5ProPair()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.001"/>
+  <testcase name="theVolumeLimit()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <testcase name="theSleepEarbuds4Tones()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreIndexedSwitchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

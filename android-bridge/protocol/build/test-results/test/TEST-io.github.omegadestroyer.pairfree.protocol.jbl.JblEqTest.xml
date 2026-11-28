@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.765Z" hostname="pop-os" time="0.057">
+  <properties/>
+  <testcase name="modelsPairFreeDoesNotWriteYet()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.001"/>
+  <testcase name="everyModelHasItsEq()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="protocol4()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.017"/>
+  <testcase name="clubOnePresets()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="readsWithAOneByteLength()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="oldTune135FirmwareHalvesCustomCurves()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="olderBesTransfer()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.015"/>
+  <testcase name="writeLayout()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="calibration()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.018"/>
+  <testcase name="theTune230NcEqTransfersJblsAppSentToAVirtualPeer()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.001"/>
+  <testcase name="repliesRoundTrip()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.0"/>
+  <testcase name="session()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblEqTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

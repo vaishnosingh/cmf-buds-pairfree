@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:10.084Z" hostname="pop-os" time="0.013">
+  <properties/>
+  <testcase name="sameLinesAsTheProbe()" classname="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" time="0.002"/>
+  <testcase name="gaiaLineIsTheOneInTheReport()" classname="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" time="0.002"/>
+  <testcase name="errorsAndEdgeCasesReadLikeTheProbe()" classname="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" time="0.0"/>
+  <testcase name="repliesWithoutAStatusByteDecode()" classname="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" time="0.001"/>
+  <testcase name="oneLinePerAskedCommand()" classname="io.github.omegadestroyer.pairfree.protocol.DeviceReportTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.787Z" hostname="pop-os" time="0.014">
+  <properties/>
+  <testcase name="aPresetIsPickedByItsGroupOnAnyChip()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.004"/>
+  <testcase name="onlyAirohaModelsWithAFeatureOfTheChannelOpenIt()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.002"/>
+  <testcase name="theRaceSessionHoldsNoAtLines()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.0"/>
+  <testcase name="theCustomCurveNeedsTheChipFirstThenWritesAsAirohaDoes()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.004"/>
+  <testcase name="theTileRowIsOnTheProductsThatHaveIt()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.0"/>
+  <testcase name="theCrusher1080sAuracastReceiverScansPicksAndPlaysOverRace()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.002"/>
+  <testcase name="whatTheEarbudsHoldIsReadBackOnceTheChipIsKnown()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.001"/>
+  <testcase name="theBandLayoutsAndRangesAreTheAppsOwn()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.0"/>
+  <testcase name="thePresetsAreTheAppsModesByTheirNumbers()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.0"/>
+  <testcase name="aMultipointReadAndWriteGoThroughTheRaceChannel()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRaceTalkTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

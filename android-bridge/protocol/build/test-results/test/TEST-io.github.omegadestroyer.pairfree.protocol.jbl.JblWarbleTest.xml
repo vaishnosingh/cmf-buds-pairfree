@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblWarbleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.088Z" hostname="pop-os" time="0.452">
+  <properties/>
+  <testcase name="everyFrequencyOfTheTestHasATone()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblWarbleTest" time="0.216"/>
+  <testcase name="itGetsThreeDecibelsQuieterEachSecondAndStopsAtThirteen()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblWarbleTest" time="0.016"/>
+  <testcase name="theFirstPulseStartsAtTheMeasuredLevel()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblWarbleTest" time="0.218"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

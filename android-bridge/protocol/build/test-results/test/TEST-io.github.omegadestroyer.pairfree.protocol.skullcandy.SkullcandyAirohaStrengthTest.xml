@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.765Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="theAb158xReportsItsCapabilitiesAndTheModeByteFollowsThem()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.001"/>
+  <testcase name="theAb1562AddsItsTrailingByte()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.0"/>
+  <testcase name="theNoiseModeUsesTheAppsFiltersForTheChip()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.001"/>
+  <testcase name="aChangeIsSavedToTheStateKeyLikeTheApp()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.0"/>
+  <testcase name="theProductsThatHaveIt()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.001"/>
+  <testcase name="transparencyStrengthFollowsTheTransparencyFilterOnEveryChip()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.001"/>
+  <testcase name="noiseCancellingStrengthIsTheGainOfTheNoiseCancellingFilter()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.0"/>
+  <testcase name="noWriteBeforeTheChipIsKnown()" classname="io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyAirohaStrengthTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

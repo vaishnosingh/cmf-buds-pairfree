@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:20.882Z" hostname="pop-os" time="0.007">
+  <properties/>
+  <testcase name="switchingItOffSendsTheOrdinaryEqWrite()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.001"/>
+  <testcase name="aResultIsWrittenAsTheAppWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.001"/>
+  <testcase name="theCorrection()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.0"/>
+  <testcase name="theOldestTest()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.001"/>
+  <testcase name="hearId3()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.001"/>
+  <testcase name="theStaircase()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.0"/>
+  <testcase name="theComparisonOverMusic()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.001"/>
+  <testcase name="theTonesGoInTheAppsOrderAndNeverAboveTheLimit()" classname="io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

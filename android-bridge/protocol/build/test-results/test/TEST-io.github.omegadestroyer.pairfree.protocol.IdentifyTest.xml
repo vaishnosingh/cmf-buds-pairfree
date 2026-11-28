@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.IdentifyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.057Z" hostname="pop-os" time="0.135">
+  <properties/>
+  <testcase name="theCorpus()" classname="io.github.omegadestroyer.pairfree.protocol.IdentifyTest" time="0.051"/>
+  <testcase name="everyBrandsOwnNames()" classname="io.github.omegadestroyer.pairfree.protocol.IdentifyTest" time="0.081"/>
+  <testcase name="everySkullcandyProductWithItsBrandWord()" classname="io.github.omegadestroyer.pairfree.protocol.IdentifyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.604Z" hostname="pop-os" time="0.076">
+  <properties/>
+  <testcase name="theSessionAsksForWhatTheModelHas()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="requestsAndRepliesAsTheN70SentThem()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.001"/>
+  <testcase name="noiseScenesAsOpenQcyWroteThem()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="batteryVersionAndAdvert()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="theModelTable()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.002"/>
+  <testcase name="touchControls()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="theFitSoundIsPairFreesOwnAndShapedLikeQcys()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.052"/>
+  <testcase name="timedPowerOff()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.001"/>
+  <testcase name="modelsWithTwoOfTheThreeModes()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="switchesAndWearing()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.001"/>
+  <testcase name="theEqCharacteristic()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="theFitTestIsItem11()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="theParametricEq()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <testcase name="anUnknownModelWithOneByteNoise()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.001"/>
+  <testcase name="thePanelPresetsThatSitOnTheModelsBandsAreCurves()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.003"/>
+  <testcase name="thePersonalisedListeningTest()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.012"/>
+  <testcase name="aParametricPresetGoesOutAsQcysAppWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.001"/>
+  <testcase name="theSettingsAPanelPicksFromAList()" classname="io.github.omegadestroyer.pairfree.protocol.qcy.QcyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

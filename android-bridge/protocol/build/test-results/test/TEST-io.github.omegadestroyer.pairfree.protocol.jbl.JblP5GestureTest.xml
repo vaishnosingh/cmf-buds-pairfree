@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.jbl.JblP5GestureTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:18.838Z" hostname="pop-os" time="0.001">
+  <properties/>
+  <testcase name="noiseControlKeepsTheCycleTheGestureHas()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblP5GestureTest" time="0.001"/>
+  <testcase name="theLiveBuds4ReadShowAndWriteTheirGestures()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblP5GestureTest" time="0.0"/>
+  <testcase name="modelsWithoutTheirOwnEntryTakeTheCommonOne()" classname="io.github.omegadestroyer.pairfree.protocol.jbl.JblP5GestureTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

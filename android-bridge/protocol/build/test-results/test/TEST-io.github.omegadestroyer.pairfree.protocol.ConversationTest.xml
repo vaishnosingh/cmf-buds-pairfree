@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.ConversationTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:09.434Z" hostname="pop-os" time="0.614">
+  <properties/>
+  <testcase name="galaxyBudsAreNotAskedAnything()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.058"/>
+  <testcase name="soundpeatsReadsTheBatteryAgainAndKeepsTheStateAcrossAReopenedChannel()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.004"/>
+  <testcase name="soundcoreAsksForItsStateAgainEveryPollTime()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.005"/>
+  <testcase name="aNewerWriteOfAKindReplacesWhatIsLeftOfTheOlderOne()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.002"/>
+  <testcase name="airPodsOpeningGoesOnceMoreFiveSecondsLater()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.004"/>
+  <testcase name="eachMessageWaitsForItsAnswerOrTheBrandsTime()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.003"/>
+  <testcase name="theGapFollowsEachMessageAndNothingIsAwaitedWithoutAReplyTime()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.002"/>
+  <testcase name="aMessageNeverAnsweredIsReportedAndTheNextStillGoes()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.002"/>
+  <testcase name="soundpeatsAsksEveryReadThenTheGaiaFeaturesOfQualcommModelsOnly()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.054"/>
+  <testcase name="anUnacknowledgedMessageGoesAgainThenTheChannelCloses()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.004"/>
+  <testcase name="aSoundpeatsSetIsReadBackOnce()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.001"/>
+  <testcase name="theBatteryIsAskedAgainEveryPollTime()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.001"/>
+  <testcase name="theOpeningMessagesAreSpacedAndGoOnceMoreWhenTheBrandSaysSo()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.001"/>
+  <testcase name="sonySendsItsFirstMessageElevenTimesThenGivesUp()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.008"/>
+  <testcase name="aMessageOnTheNeverSendListDoesNotGoOut()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.001"/>
+  <testcase name="anAnswerLetsTheNextGoAtOnceAndAnotherMessagesAnswerDoesNot()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.003"/>
+  <testcase name="sonyAcknowledgesAnAnswerAndGoesOnWithoutResending()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.006"/>
+  <testcase name="cambridgeWaitsItsAppsThirtySecondsForEachFrame()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.005"/>
+  <testcase name="theConversationEndsWhenTheChannelCloses()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.002"/>
+  <testcase name="anAcknowledgementGoesBackAtOnceAheadOfTheQueue()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.002"/>
+  <testcase name="everyBrandOpensAsItsSessionSays()" classname="io.github.omegadestroyer.pairfree.protocol.ConversationTest" time="0.441"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

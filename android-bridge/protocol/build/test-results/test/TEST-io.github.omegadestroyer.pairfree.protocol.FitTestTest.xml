@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.FitTestTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:10.196Z" hostname="pop-os" time="0.004">
+  <properties/>
+  <testcase name="gaiaFramesDoNotTouchTheCommandValues()" classname="io.github.omegadestroyer.pairfree.protocol.FitTestTest" time="0.001"/>
+  <testcase name="featureListDecodes()" classname="io.github.omegadestroyer.pairfree.protocol.FitTestTest" time="0.001"/>
+  <testcase name="fitResultsDecode()" classname="io.github.omegadestroyer.pairfree.protocol.FitTestTest" time="0.001"/>
+  <testcase name="perModelCommandsNeedTheModelsConfirmation()" classname="io.github.omegadestroyer.pairfree.protocol.FitTestTest" time="0.0"/>
+  <testcase name="requestsAreTheCapturedBytes()" classname="io.github.omegadestroyer.pairfree.protocol.FitTestTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

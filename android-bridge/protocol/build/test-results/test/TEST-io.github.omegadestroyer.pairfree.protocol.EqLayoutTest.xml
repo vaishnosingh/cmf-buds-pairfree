@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:10.114Z" hostname="pop-os" time="0.081">
+  <properties/>
+  <testcase name="everySliderPositionIsExact()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.04"/>
+  <testcase name="framesUseTheEqVendor()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.001"/>
+  <testcase name="halfStepsAreExactAndWholeStepsStayTheSame()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.035"/>
+  <testcase name="sameBytesAsTheOfficialApp()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.0"/>
+  <testcase name="presetsSameBytesAsTheOfficialApp()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.002"/>
+  <testcase name="fixedBandsGoFirstAndPresetsDrawOnlyTheirOwn()" classname="io.github.omegadestroyer.pairfree.protocol.EqLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

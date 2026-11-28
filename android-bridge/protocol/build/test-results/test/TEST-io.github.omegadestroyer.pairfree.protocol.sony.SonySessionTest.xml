@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" tests="35" skipped="0" failures="0" errors="0" timestamp="2026-11-28T10:09:19.815Z" hostname="pop-os" time="0.021">
+  <properties/>
+  <testcase name="batterySafeModeHasAnEffectByte()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.002"/>
+  <testcase name="generalSettings()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theModelNameAndFirmwareMakeTheFirmwareLine()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="switchesBySet()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theUltModeEqualizerOfType3AsSonysAppReadsIt()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="set2SimplerNoiseControlLayouts()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="theEqualizerMessagesSonysAppSentToAVirtualWh1000xm3()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.003"/>
+  <testcase name="ambientOnlyIsASwitch()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theLeftRightBalanceCorrectionIsAnEqEbbSwitch()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="set2Switches()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="automaticPowerOffBySet()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="connectionModeBySet()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theReportKeepsTheLastOfEachKind()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theExtraBassLevelSoundEffectAndUltButtonFromSonysParsers()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.002"/>
+  <testcase name="set2WritesIntoTheUserSettingTheEarbudsHold()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="vibrationPowerSavingAndTheUpmixOption()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="set1NoiseControlAsGadgetbridgeWritesIt()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="set2EightByteLayoutsCarryTheNoiseCancellingValue()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="readsWhatSet1Lists()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="readsWhatSet2Lists()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="everyShownControlWrites()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="set2VoiceGuidanceByType()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="powerOff()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="startsWithTheProtocolRequest()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="set2NoiseControlKeepsTheEarbudsLayout()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theCustomEqOfType31WithNoPreset()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="touchKeysBySet()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.001"/>
+  <testcase name="set1NamesNoPresetWithItsCurveAndWorksWithoutBandInformation()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="ncOptimizer()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="set2FirstTableSwitchesFromTheirOwnTypes()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theWf1000xm6EqualizerOfType4FromItsRecording()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="theEqualizerFromWhatTheEarbudsSay()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="batteriesBySet()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="leAudioSwitchModeAndTheConfirmationOfTheReconnection()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <testcase name="set2SecondTableSwitchesAndVolumeLimit()" classname="io.github.omegadestroyer.pairfree.protocol.sony.SonySessionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
