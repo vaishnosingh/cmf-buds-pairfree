@@ -245,60 +245,61 @@ impl Screen {
         // ═══════════════════════════════════════════════════════════════════
         // Page 0 — Music Player
         //
-        // Layout budget (466px screen, ~20px pager dots at bottom):
-        //   pad_top=8  art=96  title≈26  artist≈22  seek=16  time≈20
-        //   transport=64  vol=48  pad_bottom=16  gaps=5×7=35
-        //   Total ≈ 8+96+26+22+16+20+64+48+16+35 = 351px  ✓
+        // Layout budget (466px screen, ~20px pager dots at bottom → 446px usable):
+        //   pad_top=10  art=110  title≈34  artist≈28  seek=22  time≈22
+        //   transport=68  vol=50  pad_bottom=16  gaps=7×6=42
+        //   Total ≈ 10+110+34+28+22+22+68+50+16+42 = 402px  ✓
         // ═══════════════════════════════════════════════════════════════════
         let p0 = pager.pages[0];
-        make_col_page(b, flush, p0, 8, 5)?;
+        make_col_page(b, flush, p0, 10, 6)?;
 
-        // Art placeholder — 96×96, tinted when playing
+        // Art placeholder — 110×110, prominent rounded square
         let mut art_box = ROOT;
         step(b, flush, |b| {
             art_box = b.create(Class::Obj, p0)?;
-            b.size(art_box, 96, 96)?;
-            b.style(art_box, Prop::Radius, 0, 16)?;
+            b.size(art_box, 110, 110)?;
+            b.style(art_box, Prop::Radius, 0, 20)?;
             b.style(art_box, Prop::BgColor, 0, BG_ART)?;
             b.style(art_box, Prop::BgOpa, 0, 255)?;
             b.style(art_box, Prop::BorderWidth, 0, 0)?;
             b.flags(art_box, &[], &[Flag::Scrollable])
         })?;
 
-        // Track title (font MD ~24px, full width)
+        // Track title — FONT_LG (28px), full width, white, centered
         let mut lbl_title = ROOT;
         step(b, flush, |b| {
             lbl_title = b.create(Class::Label, p0)?;
-            b.size(lbl_title, 426, CONTENT)?;
-            b.style(lbl_title, Prop::TextFont, 0, FONT_MD as i32)?;
+            b.size(lbl_title, 420, CONTENT)?;
+            b.style(lbl_title, Prop::TextFont, 0, FONT_LG as i32)?;
             b.style(lbl_title, Prop::TextColor, 0, WHITE)?;
             b.style(lbl_title, Prop::TextAlign, 0, 2)?;
             b.text(lbl_title, "No media")
         })?;
 
-        // Artist (font SM ~18px, muted colour)
+        // Artist — FONT_MD (24px), muted, centered
         let mut lbl_artist = ROOT;
         step(b, flush, |b| {
             lbl_artist = b.create(Class::Label, p0)?;
-            b.size(lbl_artist, 426, CONTENT)?;
-            b.style(lbl_artist, Prop::TextFont, 0, FONT_SM as i32)?;
+            b.size(lbl_artist, 420, CONTENT)?;
+            b.style(lbl_artist, Prop::TextFont, 0, FONT_MD as i32)?;
             b.style(lbl_artist, Prop::TextColor, 0, TEXT_MUTED)?;
             b.style(lbl_artist, Prop::TextAlign, 0, 2)?;
             b.text(lbl_artist, "")
         })?;
 
-        // Seekbar — 426px wide, 16px tall
+        // Seekbar — 426×22px, range 0..1000 (maps to full track duration)
         let mut seek_slider = ROOT;
         step(b, flush, |b| {
             seek_slider = b.create(Class::Slider, p0)?;
-            b.size(seek_slider, 426, 16)?;
+            b.size(seek_slider, 426, 22)?;
             b.style(seek_slider, Prop::BgColor, 0, BG_PILL)?;
             b.style(seek_slider, Prop::BgOpa, 0, 255)?;
-            b.style(seek_slider, Prop::Radius, 0, 8)?;
+            b.style(seek_slider, Prop::Radius, 0, 11)?;
+            b.range(seek_slider, 0, 1000)?;  // CRITICAL: default is 0-100, we need 0-1000
             b.events(seek_slider, &[Ev::ValueChanged])
         })?;
 
-        // Time label "0:00 / 0:00"
+        // Time label — FONT_SM, muted, centered
         let mut lbl_time = ROOT;
         step(b, flush, |b| {
             lbl_time = b.create(Class::Label, p0)?;
@@ -309,25 +310,25 @@ impl Screen {
             b.text(lbl_time, "0:00 / 0:00")
         })?;
 
-        // Transport row: << | > | >>   (64px tall, comfortably tapable)
-        let r_transport = row_box(b, flush, p0, 426, 64, 8, Some(BG_CARD), 28)?;
-        let (btn_prev, _) = pill(b, flush, r_transport, 118, 50, 22, FONT_LG, "<<")?;
-        let (btn_play, lbl_play) = pill(b, flush, r_transport, 152, 50, 22, FONT_LG, ">")?;
-        let (btn_next, _) = pill(b, flush, r_transport, 118, 50, 22, FONT_LG, ">>")?;
+        // Transport row: << | >  | >>   (68px tall card, FONT_LG)
+        let r_transport = row_box(b, flush, p0, 436, 68, 8, Some(BG_CARD), 32)?;
+        let (btn_prev, _) = pill(b, flush, r_transport, 110, 54, 24, FONT_LG, "|<")?;
+        let (btn_play, lbl_play) = pill(b, flush, r_transport, 170, 54, 24, FONT_LG, ">")?;
+        let (btn_next, _) = pill(b, flush, r_transport, 110, 54, 24, FONT_LG, ">|")?;
 
-        // Volume row: - [slider] +   (48px tall — fully visible)
-        let r_vol = row_box(b, flush, p0, 426, 48, 6, None, 0)?;
-        let (btn_vol_down, _) = pill(b, flush, r_vol, 54, 40, 18, FONT_LG, "-")?;
+        // Volume row: - [slider] +   (50px tall, card bg)
+        let r_vol = row_box(b, flush, p0, 436, 50, 6, Some(BG_CARD), 28)?;
+        let (btn_vol_down, _) = pill(b, flush, r_vol, 60, 40, 18, FONT_LG, "-")?;
         let mut vol_slider = ROOT;
         step(b, flush, |b| {
             vol_slider = b.create(Class::Slider, r_vol)?;
-            b.size(vol_slider, 282, 16)?;
+            b.size(vol_slider, 268, 14)?;
             b.style(vol_slider, Prop::BgColor, 0, BG_PILL)?;
             b.style(vol_slider, Prop::BgOpa, 0, 255)?;
-            b.style(vol_slider, Prop::Radius, 0, 8)?;
+            b.style(vol_slider, Prop::Radius, 0, 7)?;
             b.events(vol_slider, &[Ev::ValueChanged])
         })?;
-        let (btn_vol_up, _) = pill(b, flush, r_vol, 54, 40, 18, FONT_LG, "+")?;
+        let (btn_vol_up, _) = pill(b, flush, r_vol, 60, 40, 18, FONT_LG, "+")?;
 
         // ═══════════════════════════════════════════════════════════════════
         // Page 1 — Noise Control  (large, easy-to-tap buttons)
@@ -529,12 +530,16 @@ impl Screen {
         step(b, flush, |b| b.text(self.lbl_artist, artist))?;
 
         // Seek slider (map pos_sec / dur_sec → 0..1000)
+        // Range is 0..1000 — set both on each update to guard against LVGL state resets.
         let seek_val = if s.dur_sec > 0 {
             ((s.pos_sec as u32 * 1000) / s.dur_sec as u32) as i32
         } else {
             0
         };
-        step(b, flush, |b| b.value(self.seek_slider, seek_val, false))?;
+        step(b, flush, |b| {
+            b.range(self.seek_slider, 0, 1000)?;
+            b.value(self.seek_slider, seek_val, false)
+        })?;
 
         // Time label "1:23 / 3:45"
         let mut tbuf = [0u8; 20];
